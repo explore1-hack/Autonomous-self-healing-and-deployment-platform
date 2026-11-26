@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+redis[asyncio]
+pydantic-settings
+hypothesis
+fakeredis[aioredis]
+pytest
+pytest-asyncio
+httpx

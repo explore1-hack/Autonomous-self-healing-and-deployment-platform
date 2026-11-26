@@ -1,0 +1,338 @@
+{
+  "pbtResults": {
+    "3.2 Write property test for valid URL acceptance (Property 1)": {
+      "status": "passed",
+      "lastRunTimestamp": 1795693169408
+    },
+    "3.3 Write property test for invalid URL rejection (Property 2)": {
+      "status": "passed",
+      "lastRunTimestamp": 1795693603456
+    },
+    "4.2 Write property test for 24-hour TTL (Property 7)": {
+      "status": "passed",
+      "lastRunTimestamp": 1795694498244
+    },
+    "4.3 Write property test for job ID in jobs:queue exactly once (Property 8)": {
+      "status": "passed",
+      "lastRunTimestamp": 1795694592547
+    },
+    "5.5 Write property test for job round-trip data integrity (Property 3)": {
+      "status": "passed",
+      "lastRunTimestamp": 1795695324254
+    },
+    "5.6 Write property test for job_id UUID v4 format (Property 4)": {
+      "status": "passed",
+      "lastRunTimestamp": 1795695422615
+    },
+    "5.7 Write property test for non-existent job → 404 (Property 5)": {
+      "status": "passed",
+      "lastRunTimestamp": 1795695526489
+    },
+    "5.8 Write property test for malformed job_id → 422 (Property 6)": {
+      "status": "passed",
+      "lastRunTimestamp": 1795695635809
+    }
+  },
+  "executionHistory": {
+    "1. Set up project structure and dependencies": [
+      {
+        "executionId": "a0340ed3-79aa-48f7-ba65-a40552c74bc8",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795692114515
+      },
+      {
+        "executionId": "a0340ed3-79aa-48f7-ba65-a40552c74bc8",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795692168684
+      }
+    ],
+    "2.1 Create `backend/app/config.py`": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795692305160
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795692339532
+      }
+    ],
+    "2. Implement configuration module": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795692340077
+      }
+    ],
+    "3.1 Create `backend/app/models.py` with all Pydantic models": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795692346876
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795692853227
+      }
+    ],
+    "3. Implement data models": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795692853985
+      }
+    ],
+    "3.2 Write property test for valid URL acceptance (Property 1)": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795692873469
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795693183063
+      }
+    ],
+    "3.3 Write property test for invalid URL rejection (Property 2)": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795693190363
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795693619564
+      }
+    ],
+    "4.1 Create `backend/app/repository.py`": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795693625953
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795693686872
+      }
+    ],
+    "4. Implement Redis repository": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795693687883
+      }
+    ],
+    "4.2 Write property test for 24-hour TTL (Property 7)": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795693694952
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795694518064
+      }
+    ],
+    "4.3 Write property test for job ID in jobs:queue exactly once (Property 8)": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795694524856
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795694606958
+      }
+    ],
+    "5.1 Create `backend/app/main.py` with `create_app()` factory": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795694615088
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795694853464
+      }
+    ],
+    "5.2 Implement `GET /health` endpoint": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795694860584
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795694911021
+      }
+    ],
+    "5.3 Implement `POST /jobs` endpoint": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795694917110
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795695003666
+      }
+    ],
+    "5.4 Implement `GET /jobs/{job_id}` endpoint": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795695010600
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795695056490
+      }
+    ],
+    "5.5 Write property test for job round-trip data integrity (Property 3)": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795695063121
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795695339609
+      }
+    ],
+    "5.6 Write property test for job_id UUID v4 format (Property 4)": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795695346525
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795695436087
+      }
+    ],
+    "5.7 Write property test for non-existent job → 404 (Property 5)": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795695442344
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795695540177
+      }
+    ],
+    "5.8 Write property test for malformed job_id → 422 (Property 6)": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795695546822
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795695650857
+      }
+    ],
+    "5. Implement FastAPI application": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795695651247
+      }
+    ],
+    "6. Checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795695658247
+      },
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795695715169
+      }
+    ],
+    "7.1 Write unit tests for `GET /health`": [
+      {
+        "executionId": "138b383b-0a93-4fbb-beef-002c63ca0ef1",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1795695722388
+      },
+      {
+        "executionId": "e251157a-a4fb-46ec-855f-cffe6a1de3a5",
+        "chatSessionId": "sess_2c7b3fe1-c402-4049-9ea5-99f4d359fdaf",
+        "timestamp": 1795695737907
+      }
+    ],
+    "7.2 Write unit tests for `POST /jobs` validation failures": [
+      {
+        "executionId": "e251157a-a4fb-46ec-855f-cffe6a1de3a5",
+        "chatSessionId": "sess_2c7b3fe1-c402-4049-9ea5-99f4d359fdaf",
+        "timestamp": 1795695738618
+      }
+    ],
+    "7.3 Write unit tests for `POST /jobs` Redis failure": [
+      {
+        "executionId": "e251157a-a4fb-46ec-855f-cffe6a1de3a5",
+        "chatSessionId": "sess_2c7b3fe1-c402-4049-9ea5-99f4d359fdaf",
+        "timestamp": 1795695739323
+      }
+    ],
+    "7.4 Write unit tests for `GET /jobs/{job_id}` Redis failure": [
+      {
+        "executionId": "e251157a-a4fb-46ec-855f-cffe6a1de3a5",
+        "chatSessionId": "sess_2c7b3fe1-c402-4049-9ea5-99f4d359fdaf",
+        "timestamp": 1795695740262
+      }
+    ],
+    "7.5 Write unit test for startup without `REDIS_URL`": [
+      {
+        "executionId": "e251157a-a4fb-46ec-855f-cffe6a1de3a5",
+        "chatSessionId": "sess_2c7b3fe1-c402-4049-9ea5-99f4d359fdaf",
+        "timestamp": 1795695740955
+      }
+    ],
+    "7.6 Write unit tests for Docker Compose file assertions": [
+      {
+        "executionId": "e251157a-a4fb-46ec-855f-cffe6a1de3a5",
+        "chatSessionId": "sess_2c7b3fe1-c402-4049-9ea5-99f4d359fdaf",
+        "timestamp": 1795695741721
+      }
+    ],
+    "8.1 Create `backend/Dockerfile`": [
+      {
+        "executionId": "e251157a-a4fb-46ec-855f-cffe6a1de3a5",
+        "chatSessionId": "sess_2c7b3fe1-c402-4049-9ea5-99f4d359fdaf",
+        "timestamp": 1795695742421
+      }
+    ],
+    "8.2 Create or update `docker-compose.yml` at workspace root": [
+      {
+        "executionId": "e251157a-a4fb-46ec-855f-cffe6a1de3a5",
+        "chatSessionId": "sess_2c7b3fe1-c402-4049-9ea5-99f4d359fdaf",
+        "timestamp": 1795695743238
+      }
+    ],
+    "9. Final checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "e251157a-a4fb-46ec-855f-cffe6a1de3a5",
+        "chatSessionId": "sess_2c7b3fe1-c402-4049-9ea5-99f4d359fdaf",
+        "timestamp": 1795695743916
+      }
+    ]
+  }
+}
