@@ -113,30 +113,30 @@ Build the FastAPI backend service with Redis persistence for Stage 1 of the GitH
 - [x] 6. Checkpoint — Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 7. Write required unit tests
-  - [~] 7.1 Write unit tests for `GET /health`
+- [x] 7. Write required unit tests
+  - [x] 7.1 Write unit tests for `GET /health`
     - Test: returns 200 `{"status":"ok","redis":"ok"}` when Redis is reachable
     - Test: returns 200 `{"status":"ok","redis":"unavailable"}` when Redis ping raises `RedisError`
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5_
 
-  - [~] 7.2 Write unit tests for `POST /jobs` validation failures
+  - [x] 7.2 Write unit tests for `POST /jobs` validation failures
     - Test each invalid URL case returning 422 with `{"error":"..."}` (not `{"detail":...}`): trailing newline, trailing slash, doubled slash in path, query string, fragment, semicolon params component, non-ASCII character, embedded whitespace, wrong scheme (`http`, `git`), non-github host, length > 200, `"."` and `".."` as owner or repo
     - Test: missing `repo_url` field → 422 `{"error":"..."}`
     - _Requirements: 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12_
 
-  - [~] 7.3 Write unit tests for `POST /jobs` Redis failure
+  - [x] 7.3 Write unit tests for `POST /jobs` Redis failure
     - Mock `repo.save_and_enqueue` to raise `redis.exceptions.RedisError`; assert response is 503 with an `error` field
     - _Requirements: 3.5, 5.2, 5.3_
 
-  - [~] 7.4 Write unit tests for `GET /jobs/{job_id}` Redis failure
+  - [x] 7.4 Write unit tests for `GET /jobs/{job_id}` Redis failure
     - Mock `repo.get` to raise `redis.exceptions.RedisError`; assert response is 503 with an `error` field
     - _Requirements: 5.2, 5.3_
 
-  - [~] 7.5 Write unit test for startup without `REDIS_URL`
+  - [x] 7.5 Write unit test for startup without `REDIS_URL`
     - Unset `REDIS_URL` from the environment; call `create_app()` (or invoke the entrypoint as a subprocess); assert a non-zero exit code and that an error is logged
     - _Requirements: 6.2_
 
-  - [~] 7.6 Write unit tests for Docker Compose file assertions
+  - [x] 7.6 Write unit tests for Docker Compose file assertions
     - Parse `docker-compose.yml`; assert both `api` and `redis` services exist
     - Assert no service mounts the Docker socket
     - Assert the `api` service has `env_file` referencing `.env`
@@ -145,8 +145,8 @@ Build the FastAPI backend service with Redis persistence for Stage 1 of the GitH
     - Assert the `redis` service has no `ports` published to the host
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.7, 7.8_
 
-- [ ] 8. Create Dockerfile and Docker Compose configuration
-  - [~] 8.1 Create `backend/Dockerfile`
+- [x] 8. Create Dockerfile and Docker Compose configuration
+  - [x] 8.1 Create `backend/Dockerfile`
     - `FROM python:3.11-slim`, set `WORKDIR /app`
     - `COPY requirements.txt .` then `RUN pip install --no-cache-dir -r requirements.txt`
     - `COPY . .`
@@ -154,13 +154,13 @@ Build the FastAPI backend service with Redis persistence for Stage 1 of the GitH
     - `CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]`
     - _Requirements: 6.3, 7.1_
 
-  - [~] 8.2 Create or update `docker-compose.yml` at workspace root
+  - [x] 8.2 Create or update `docker-compose.yml` at workspace root
     - Define `api` service: `build: ./backend`, `ports: ["${API_PORT:-8000}:8000"]`, `env_file: [.env]`, `depends_on: {redis: {condition: service_healthy}}`
     - Define `redis` service: `image: redis:7-alpine`, `command: redis-server --appendonly yes`, `expose: ["6379"]` (no host port), `volumes: [redis_data:/data]`, healthcheck with `redis-cli ping` (interval 5s, timeout 3s, retries 5)
     - Declare top-level `volumes: {redis_data:}`
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8_
 
-- [~] 9. Final checkpoint — Ensure all tests pass
+- [x] 9. Final checkpoint — Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

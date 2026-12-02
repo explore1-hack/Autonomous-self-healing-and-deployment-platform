@@ -55,7 +55,12 @@ non_uuid_strings = st.one_of(
         alphabet=_PATH_SAFE_CHARS,
         min_size=1,
         max_size=50,
-    ).filter(lambda s: not _is_valid_uuid4(s)),
+    ).filter(
+        # '.' and '..' are dot-segments: the HTTP client/router normalizes
+        # GET /jobs/. to GET /jobs/ before routing (405), so the handler is
+        # never reached. This is a path-normalization artifact, not an app bug.
+        lambda s: s not in (".", "..") and not _is_valid_uuid4(s)
+    ),
     st.just("not-a-uuid"),
     st.just("12345"),
     st.just("xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),

@@ -7,3 +7,4 @@ fakeredis[aioredis]
 pytest
 pytest-asyncio
 httpx
+pyyaml
