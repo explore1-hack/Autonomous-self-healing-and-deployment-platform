@@ -3,3 +3,4 @@ No extra frameworks unless a spec requires them. Prefer a simple Redis-backed qu
 Semgrep and Trivy are installed locally for manual testing only. The platform must always run them inside sandbox containers.
 Every feature starts from a spec in .kiro/specs/.
 Tests for the findings normalizer.
+the LLM is called through an OpenAI-compatible interface, with provider and model chosen by environment variables; one call per scan with caching; LLM output is untrusted text.
