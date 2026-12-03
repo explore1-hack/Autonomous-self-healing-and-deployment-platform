@@ -1,0 +1,624 @@
+{
+  "pbtResults": {
+    "2.6 Write property test for JSON round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796276403677
+    },
+    "2.7 Write property test for ordering idempotence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796276452848
+    }
+  },
+  "executionHistory": {
+    "1.1 Create worker build inputs": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187302299
+      },
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187317898
+      },
+      {
+        "executionId": "391e8ca7-ff4c-4067-b934-78acb1a3cd38",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187587816
+      },
+      {
+        "executionId": "391e8ca7-ff4c-4067-b934-78acb1a3cd38",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796188391788
+      }
+    ],
+    "1.2 Create the Semgrep Ruleset in `worker/semgrep-rules/`": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187302548
+      },
+      {
+        "executionId": "391e8ca7-ff4c-4067-b934-78acb1a3cd38",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796188409964
+      },
+      {
+        "executionId": "391e8ca7-ff4c-4067-b934-78acb1a3cd38",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796189189347
+      }
+    ],
+    "1.3 Create `worker/Dockerfile`": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187302682
+      },
+      {
+        "executionId": "391e8ca7-ff4c-4067-b934-78acb1a3cd38",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796189199255
+      },
+      {
+        "executionId": "e0390e31-19b5-4958-add7-cfa82ee9bd64",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796189623419
+      },
+      {
+        "executionId": "e0390e31-19b5-4958-add7-cfa82ee9bd64",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796189681666
+      }
+    ],
+    "1.4 Build the image and record real check results": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187302749
+      },
+      {
+        "executionId": "e0390e31-19b5-4958-add7-cfa82ee9bd64",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796189758043
+      },
+      {
+        "executionId": "d5f522f9-31c3-4a52-9656-7ccb493a5fc5",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796191213047
+      },
+      {
+        "executionId": "43822845-b37a-4540-af8f-9ad2f24562ea",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796275861358
+      }
+    ],
+    "2.1 Create worker foundation modules": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187302841
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796275921342
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276010602
+      }
+    ],
+    "2.2 Write worker schema-field test": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187302981
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276011067
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276065003
+      }
+    ],
+    "2.3 Implement `worker/scanner_worker/normalizer.py`": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187303049
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276065370
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276147073
+      }
+    ],
+    "2.4 Write Normalizer unit tests": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187303107
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276155254
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276230234
+      }
+    ],
+    "2.5 Create shared Hypothesis strategies": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187303166
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276231209
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276319096
+      }
+    ],
+    "2.6 Write property test for JSON round trip": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187303257
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276333162
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276415601
+      }
+    ],
+    "2.7 Write property test for ordering idempotence": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187303400
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276416189
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276464908
+      }
+    ],
+    "2.8 Write property test for severity mapping totality": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187303456
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276465347
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276521142
+      }
+    ],
+    "2.9 Write property test for path safety": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187303512
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276521928
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276635063
+      }
+    ],
+    "2.10 Write property test for line number validity": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187303572
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276635358
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276709754
+      }
+    ],
+    "2.11 Write property test for message bound and sanitization": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187303673
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276710704
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276798895
+      }
+    ],
+    "2.12 Write property test for de-duplication": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187303799
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276799589
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276887729
+      }
+    ],
+    "2.13 Write property test for deterministic ordering": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187303849
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276888309
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276973304
+      }
+    ],
+    "2.14 Write property test for the 1000-finding cap": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187303920
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796276973854
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796277116394
+      }
+    ],
+    "2.15 Write property test for malformed-result skipping": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187303976
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796277115536
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796277414566
+      }
+    ],
+    "2.16 Write property test for secret non-leakage": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187304155
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796277416073
+      },
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796277678502
+      }
+    ],
+    "3.1 Implement `worker/scanner_worker/jobstore.py`": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187304216
+      },
+      {
+        "executionId": "1a8484ab-2a01-40ee-8bfe-8845c443a488",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796277820199
+      },
+      {
+        "executionId": "1a8484ab-2a01-40ee-8bfe-8845c443a488",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796278122394
+      }
+    ],
+    "3.2 Write job store unit tests with fakeredis": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187304272
+      },
+      {
+        "executionId": "1a8484ab-2a01-40ee-8bfe-8845c443a488",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796278124000
+      },
+      {
+        "executionId": "1a8484ab-2a01-40ee-8bfe-8845c443a488",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796278385324
+      }
+    ],
+    "3.3 Write property test for exactly one claimant": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187304328
+      },
+      {
+        "executionId": "1a8484ab-2a01-40ee-8bfe-8845c443a488",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796278387182
+      },
+      {
+        "executionId": "1a8484ab-2a01-40ee-8bfe-8845c443a488",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796278508745
+      }
+    ],
+    "3.4 Write property test for TTL preservation and no resurrection": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187304385
+      },
+      {
+        "executionId": "1a8484ab-2a01-40ee-8bfe-8845c443a488",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796278509229
+      },
+      {
+        "executionId": "1a8484ab-2a01-40ee-8bfe-8845c443a488",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796278581325
+      }
+    ],
+    "3.5 Implement `worker/scanner_worker/recovery.py`": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187304445
+      },
+      {
+        "executionId": "1a8484ab-2a01-40ee-8bfe-8845c443a488",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796278581944
+      }
+    ],
+    "3.6 Write Recovery Sweep unit tests with fakeredis": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187304615
+      }
+    ],
+    "3.7 Write property test for Recovery Sweep bounds": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187304677
+      }
+    ],
+    "4.1 Implement `worker/scanner_worker/clone.py`": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187304735
+      }
+    ],
+    "4.2 Write mocked-subprocess tests for git arguments, environment, and timeouts": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187304795
+      }
+    ],
+    "4.3 Write property test for git invariants": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187304857
+      }
+    ],
+    "4.4 Write unit tests for URL re-validation, caps, and sanitization": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187304916
+      }
+    ],
+    "5.1 Implement `worker/scanner_worker/scanners.py`": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187305007
+      }
+    ],
+    "5.2 Write mocked-subprocess tests for scanners": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187305127
+      }
+    ],
+    "6.1 Implement `worker/scanner_worker/runner.py`": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187305183
+      }
+    ],
+    "6.2 Write cleanup tests": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187305257
+      }
+    ],
+    "6.3 Implement the queue loop, startup, and entrypoint": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187305317
+      }
+    ],
+    "6.4 Write queue loop and startup tests with fakeredis": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187305380
+      }
+    ],
+    "7. Checkpoint - Ensure all worker tests pass": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187305445
+      }
+    ],
+    "8.1 Update `backend/app/models.py`": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187305541
+      }
+    ],
+    "8.2 Update `backend/app/main.py` and `backend/app/repository.py` as needed": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187305675
+      }
+    ],
+    "8.3 Update affected Stage 1 tests": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187305732
+      }
+    ],
+    "8.4 Write backend schema-field test": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187305794
+      }
+    ],
+    "8.5 Write tests for the new API behavior": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187305861
+      }
+    ],
+    "9. Checkpoint - Ensure the full backend suite passes": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187305929
+      }
+    ],
+    "10.1 Update `docker-compose.yml`": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187305990
+      }
+    ],
+    "10.2 Write the worker compose configuration test": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187306048
+      }
+    ],
+    "11.1 Write `worker/tests/integration/test_end_to_end.py`": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187306109
+      }
+    ],
+    "12. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796187306171
+      }
+    ],
+    "1. Build and verify the worker image (before any Python worker code)": [
+      {
+        "executionId": "43822845-b37a-4540-af8f-9ad2f24562ea",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796275863455
+      }
+    ],
+    "2. Implement worker foundations, models, and the Normalizer": [
+      {
+        "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796277678990
+      }
+    ]
+  }
+}

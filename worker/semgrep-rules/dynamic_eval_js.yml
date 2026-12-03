@@ -1,0 +1,21 @@
+rules:
+  - id: javascript-dynamic-eval
+    message: >
+      Dynamic code evaluation: eval(), new Function(), or a shell exec call
+      is used with a non-literal argument. Avoid executing dynamically built
+      code or commands; use safe parsing or execFile with fixed arguments.
+    severity: ERROR
+    languages: [javascript, typescript]
+    patterns:
+      - pattern-either:
+          - pattern: eval($ARG)
+          - pattern: new Function(..., $ARG)
+          - pattern: child_process.exec($ARG, ...)
+          - pattern: exec($ARG, ...)
+      - pattern-not: eval("...")
+      - pattern-not: new Function(..., "...")
+      - pattern-not: child_process.exec("...", ...)
+      - pattern-not: exec("...", ...)
+    metadata:
+      category: security
+      cwe: "CWE-95"

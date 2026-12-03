@@ -1,0 +1,8 @@
+Python 3.12.16
+uid=10001(worker) gid=10001(worker) groups=10001(worker)
+touch: cannot touch '/opt/trivy-db/x': Read-only file system
+touch_db_exit=1
+touch: cannot touch '/x': Read-only file system
+touch_root_exit=1
+work-writable
+exit=0

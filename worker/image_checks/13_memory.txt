@@ -1,0 +1,8 @@
+c13mem mem=76.11MiB / 2GiB pct=3.72% cpu=106.14%
+c13mem mem=1.516MiB / 2GiB pct=0.07% cpu=3.83%
+c13mem mem=1.16MiB / 2GiB pct=0.06% cpu=0.00%
+c13mem mem=1.16MiB / 2GiB pct=0.06% cpu=0.00%
+c13mem mem=0B / 0B pct=0.00% cpu=0.00%
+c13mem mem=0B / 0B pct=0.00% cpu=0.00%
+--- logs ---
+trivy_exit=0

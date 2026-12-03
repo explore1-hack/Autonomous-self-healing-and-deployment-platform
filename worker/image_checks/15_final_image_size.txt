@@ -1,0 +1,38 @@
+﻿scanner-worker:dev final size, 2026-12-03
+== docker images (DISK USAGE = uncompressed/on-disk) ==
+scanner-worker:dev id=0af24dad6132 disk_usage=3.06GB
+template parsing error: template: :1:35: executing "" at <.DiskUsage>: can't evaluate field DiskUsage in type *formatter.imageContext
+== docker system df -v (filtered) ==
+REPOSITORY TAG IMAGE_ID CREATED SIZE SHARED UNIQUE CONTAINERS: scanner-worker dev 0af24dad6132 SIZE=3.06GB SHARED=117.5MB UNIQUE=2.946GB
+== docker image inspect .Size (compressed content size) ==
+381952663 bytes = 382 MB = 364.3 MiB
+== cap: 3500 MB uncompressed. 3.06 GB on disk -> headroom about 440 MB (PASS) ==
+== docker history (CreatedBy truncated to 100 chars) ==
+0B	ENTRYPOINT ["python3" "-m" "scanner_worker"]
+0B	USER 10001
+4.1kB	WORKDIR /app
+12.3kB	COPY scanner_worker /app/scanner_worker # buildkit
+0B	ENV HOME=/work/home XDG_CACHE_HOME=/work/cache XDG_CONFIG_HOME=/work/config TMPDIR=/work/tmp PYTHOND
+53.2kB	RUN |1 TRIVY_DB_MAX_MB=2500 /bin/sh -c groupadd -g 10001 worker && useradd -u 10001 -g 10001 -M -s /
+4.1kB	RUN |1 TRIVY_DB_MAX_MB=2500 /bin/sh -c size="$(du -sm /opt/trivy-db | cut -f1)" && echo "trivy-db si
+4.1kB	RUN |1 TRIVY_DB_MAX_MB=2500 /bin/sh -c git -c protocol.allow=never -c protocol.https.allow=always cl
+4.1kB	RUN |1 TRIVY_DB_MAX_MB=2500 /bin/sh -c trivy fs --help | grep -q -- '--skip-check-update' && trivy f
+69.6kB	RUN |1 TRIVY_DB_MAX_MB=2500 /bin/sh -c semgrep --validate --config /opt/semgrep-rules # buildkit
+5.6MB	RUN |1 TRIVY_DB_MAX_MB=2500 /bin/sh -c semgrep --version && trivy --version && git --version # build
+4.1kB	RUN |1 TRIVY_DB_MAX_MB=2500 /bin/sh -c chown -R root:root /opt/trivy-db /opt/semgrep-rules && chmod 
+45.1kB	COPY semgrep-rules /opt/semgrep-rules # buildkit
+1.87GB	COPY /opt/trivy-db /opt/trivy-db # buildkit
+177MB	COPY /usr/local/bin/trivy /usr/local/bin/trivy # buildkit
+391MB	COPY /install /usr/local # buildkit
+105MB	RUN |1 TRIVY_DB_MAX_MB=2500 /bin/sh -c apt-get update && apt-get install -y --no-install-recommends 
+0B	ARG TRIVY_DB_MAX_MB=2500
+0B	CMD ["python3"]
+16.4kB	RUN /bin/sh -c set -eux; for src in idle3 pip3 pydoc3 python3 python3-config; do dst="$(echo "$src" 
+41.4MB	RUN /bin/sh -c set -eux; savedAptMark="$(apt-mark showmanual)"; apt-get update; apt-get install -y -
+0B	ENV PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c
+0B	ENV PYTHON_VERSION=3.12.16
+0B	ENV GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305
+4.93MB	RUN /bin/sh -c set -eux; apt-get update; apt-get install -y --no-install-recommends ca-certificates 
+0B	ENV LANG=C.UTF-8
+0B	ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+87.7MB	# debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'

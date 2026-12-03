@@ -1,0 +1,48 @@
+JSON shapes for the normalizer (from REAL outputs of trivy 0.77.0 and semgrep 1.187.0, run in scanner-worker:dev).
+Raw evidence: 11_trivy_offline_P.txt, 12_semgrep_offline.txt, 14a_trivy_key_details.txt. Secret values shown as <redacted>.
+
+== TRIVY (--format json) ==
+Top-level keys: ArtifactName, ArtifactType, CreatedAt, ReportID, Results, SchemaVersion, Trivy.
+Results[] is a list; Results key is ABSENT (not an empty list) when nothing is found for a clean target (handle missing key; not observed here, treat as .get("Results") or []).
+Paths: Results[].Target is RELATIVE to the scanned dir (e.g. "requirements.txt", "Dockerfile", "config2.py"), not absolute.
+Results[].Target, .Class, .Type:
+  vuln:      Class="lang-pkgs", Type="pip",        keys: Class, Packages, Target, Type, Vulnerabilities
+  misconfig: Class="config",    Type="dockerfile", keys: Class, MisconfSummary, Misconfigurations, Target, Type
+  secret:    Class="secret",    Type absent (None), keys: Class, Secrets, Target
+Vulnerabilities[] keys: CVSS, CweIDs, DataSource, Description, Fingerprint, FixedVersion, InstalledVersion, LastModifiedDate,
+  PkgIdentifier, PkgName, PrimaryURL, PublishedDate, References, Severity, SeveritySource, Status, Title, VendorIDs, VendorSeverity, VulnerabilityID.
+  Used: VulnerabilityID (e.g. CVE-2019-14234), PkgName ("django"), InstalledVersion ("2.2.0"),
+  FixedVersion (a comma-joined STRING of versions, e.g. "1.11.23, 2.1.11, 2.2.4"; may be absent when unfixed), Severity (CRITICAL|HIGH|MEDIUM|LOW|UNKNOWN), Title (string; may be absent for some CVEs).
+  No line number for vulnerabilities. PkgPath absent for requirements.txt. Fixture gave 49 vulnerabilities (django 44, requests 5).
+Secrets[] keys: Category, Code, EndLine, Match, Offset, RuleID, Severity, StartLine, Title.
+  RuleID="aws-access-key-id", Category="AWS", Severity="CRITICAL", Title="AWS Access Key ID", StartLine=1, EndLine=1.
+  Match = the matched line with the secret MASKED by asterisks, e.g. AWS_ACCESS_KEY_ID = "********************". The real value was NOT present anywhere in the JSON (checked by string search on the whole output file).
+  Code.Lines[] each have Number, Content (also masked), IsCause, Annotation, Truncated, Highlighted, FirstCause, LastCause. No secret value in Code either.
+  Still, the normalizer should not copy Match/Code into Findings (value stays out of the report, defense in depth).
+  CAVEAT: Trivy's builtin AWS rule ignores AWS's published example values (the documented example access key id ending in EXAMPLE, and its example secret): config.py with those produced NO secret result.
+  A different fake key (<redacted>, an AKIA-prefixed 20 char string) was detected. Test fixtures must NOT use the "EXAMPLE" values.
+Misconfigurations[] keys: CauseMetadata, Description, ID, Message, Namespace, PrimaryURL, Query, References, Resolution, Severity, Status, Title, Type.
+  ID="DS-0001" (short id; "DS001" style appears in Namespace builtin.dockerfile.DS001). AVDID is ABSENT in this version (None), so use ID, not AVDID.
+  Severity, Title (e.g. "':latest' tag used"), Message (e.g. "Specify a tag in the 'FROM' statement for image 'ubuntu'"), Status="FAIL".
+  CauseMetadata keys include Provider, Service, StartLine, EndLine, Code. DS-0001 had StartLine=1, EndLine=1.
+  DS-0002 (no USER) and DS-0026 (no HEALTHCHECK) had NO StartLine/EndLine (keys absent): the normalizer must treat missing lines as None.
+  Only Status=="FAIL" entries should become Findings (Misconfigurations may also contain PASS entries in some modes; only FAIL were seen).
+Fixture result: 3 results classes: lang-pkgs (49 vulns), config (3 misconfigs: DS-0001 MEDIUM, DS-0002 HIGH, DS-0026 LOW), secret (1, with the non-EXAMPLE key).
+
+== SEMGREP (--json) ==
+Top-level keys: engine_requested, errors, paths, profiling_results, results, skipped_rules, time, version.
+results[] keys: check_id, end, extra, path, start.
+  check_id FORMAT: "opt.semgrep-rules.<rule-id>" i.e. a dotted prefix derived from the --config directory path (/opt/semgrep-rules -> opt.semgrep-rules) followed by the rule id from the YAML.
+    Normalizer must strip the prefix by taking the part after "opt.semgrep-rules." (or compare with endswith / rsplit on the known rule ids).
+    Observed ids: aws-access-key-id-literal, generic-hardcoded-secret-assignment, python-dynamic-eval-exec, python-sql-injection-string-format, python-weak-hash-md5-sha1.
+  path: ABSOLUTE, e.g. /work/fixture/app.py (the scanned path as passed). Normalizer must relativize against the clone dir.
+  start: {line, col, offset}; end: {line, col, offset}. Lines are 1-based. Key path start.line, end.line.
+  extra keys: engine_kind, fingerprint, lines, message, metadata, severity, validation_state.
+  extra.severity: "ERROR" | "WARNING" | "INFO" (seen: ERROR). Map to platform severity.
+  extra.message: the rule's message string.
+  extra.lines: NOT the source line. It is the literal string "requires login" when Semgrep is not logged in. Do NOT rely on it. Read code snippet separately if needed (the worker is allowed to read the clone) or omit.
+errors[]: empty list here (0 errors). Entries (when present) are dicts; serialize with json for notes. Treat any errors[] entry as a partial-scan warning.
+paths.scanned: list of absolute scanned files.
+Fixture result: 7 findings: aws-access-key-id-literal 2 (config.py, config2.py), generic-hardcoded-secret-assignment 2 (app.py:3, config.py:2),
+  python-dynamic-eval-exec 1 (app.py:6), python-sql-injection-string-format 1 (app.py:5), python-weak-hash-md5-sha1 1 (app.py:7).
+Semgrep banner on stderr says "Scanning 5 files with 8 Code rules" and "Ran 5 rules on 3 files". 8 rule files exist in /opt/semgrep-rules; 5 python-applicable rules ran on the 3 .py files.

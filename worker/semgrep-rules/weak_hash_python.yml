@@ -1,0 +1,14 @@
+rules:
+  - id: python-weak-hash-md5-sha1
+    message: >
+      MD5 or SHA1 used for hashing. These algorithms are cryptographically
+      broken; use hashlib.sha256 or a dedicated password-hashing function
+      (e.g. bcrypt, argon2) for security-sensitive hashing.
+    severity: WARNING
+    languages: [python]
+    pattern-either:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
+    metadata:
+      category: security
+      cwe: "CWE-327"

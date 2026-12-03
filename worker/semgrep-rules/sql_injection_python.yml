@@ -1,0 +1,17 @@
+rules:
+  - id: python-sql-injection-string-format
+    message: >
+      Possible SQL injection: a SQL string built with string concatenation,
+      f-strings, or % / .format() formatting is passed to a database execute
+      call. Use parameterized queries instead.
+    severity: ERROR
+    languages: [python]
+    patterns:
+      - pattern-either:
+          - pattern: $CURSOR.execute($QUERY % ...)
+          - pattern: $CURSOR.execute(f"...")
+          - pattern: $CURSOR.execute("..." + ...)
+          - pattern: $CURSOR.execute("...".format(...))
+    metadata:
+      category: security
+      cwe: "CWE-89"

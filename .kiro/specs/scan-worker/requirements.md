@@ -22,7 +22,7 @@ AI prioritization, fix generation, the dashboard, and static-site deploy are out
 - **Repo URL**: The `repo_url` of a Job, of the form `https://github.com/{owner}/{repo}` with an optional `.git` suffix.
 - **Clone Directory**: The fresh temporary directory, created per Job under the Temp Volume, into which the repository is cloned.
 - **Temp Volume**: The single writable mount of the Worker container, a tmpfs at `/work`, used for Clone Directories, tool caches, home, and temp files.
-- **Trivy Cache Directory**: The directory `/work/trivy-cache` that holds the Worker's working copy of the Trivy vulnerability database.
+- **Trivy DB Directory**: The directory `/opt/trivy-db`, baked into the Worker image, root-owned, world-readable, and not writable by the Worker UID, that holds the Trivy vulnerability database. The Worker uses it in place and never writes to it.
 - **Semgrep Ruleset**: The curated local set of 8 to 10 Semgrep rules baked into the Worker image.
 - **Scan Phase**: The part of Job processing in which Semgrep and Trivy read the Clone Directory.
 - **Semgrep**: The static analysis tool run with the Semgrep Ruleset.
@@ -126,7 +126,7 @@ AI prioritization, fix generation, the dashboard, and static-site deploy are out
 
 1. WHEN the clone and pre-scan sanitization succeed, THE Worker SHALL run Semgrep and Trivy against the Clone Directory in sequence.
 2. THE Worker SHALL run Semgrep with the Semgrep Ruleset from a local directory baked into the Worker image, with JSON output, with metrics and version checks disabled (`--metrics=off`, `--disable-version-check`), with no registry or network rule fetching, and with its working directories and caches set under the Temp Volume.
-3. THE Worker SHALL run Trivy as `trivy fs` with `--scanners vuln,secret,misconfig`, with JSON output, with `--skip-db-update`, `--skip-java-db-update`, and `--offline-scan`, and with `--cache-dir` set to the Trivy Cache Directory.
+3. THE Worker SHALL run Trivy as `trivy fs` with `--scanners vuln,secret,misconfig`, with JSON output (`--format json`), with `--skip-db-update`, `--skip-java-db-update`, `--skip-check-update`, and `--offline-scan`, with `--cache-dir` set to the Trivy DB Directory and `--cache-backend memory` so that Trivy needs no writable cache file next to the database, and with `--quiet`, `--no-progress`, `--disable-telemetry`, and `--skip-version-check`. THE Worker SHALL never write to the Trivy DB Directory.
 4. THE Worker SHALL run each scanner as a subprocess with an argument list and no shell, with an environment limited to the variables the scanner needs, and with telemetry disabled.
 5. THE Worker SHALL enforce a timeout of 300 seconds for Semgrep and 300 seconds for Trivy, and terminate the scanner process group when its timeout elapses.
 6. THE Worker SHALL read scanner results only from the scanner's JSON output on standard output or a file under the Temp Volume, and parse the output with a JSON parser.
@@ -134,9 +134,8 @@ AI prioritization, fix generation, the dashboard, and static-site deploy are out
 8. IF one scanner fails and the other succeeds, THEN THE Worker SHALL fail the Job with Error Code `scan_error` or `scan_timeout` identifying the failed tool, and store no Findings.
 9. WHEN both scanners succeed with zero results, THE Worker SHALL complete the Job with an empty `findings` list.
 10. THE Worker SHALL not run Checkov, Nuclei, or any scanner other than Semgrep and Trivy.
-11. WHEN the Worker starts, THE Worker SHALL, after the startup purge of Requirement 8 criterion 4, copy the read-only Trivy vulnerability database baked into the Worker image into the Trivy Cache Directory, and SHALL not accept a Job until the copy completes.
-12. THE Semgrep Ruleset SHALL contain 8 to 10 rules that together cover exactly these categories: SQL injection, hardcoded secrets, dynamic code evaluation (eval and exec style calls), and weak hashing for security purposes (MD5 and SHA1).
-13. THE Semgrep Ruleset SHALL include rules for Python and for JavaScript or TypeScript, and each rule SHALL have a unique `id` and a `severity`.
+11. THE Semgrep Ruleset SHALL contain 8 to 10 rules that together cover exactly these categories: SQL injection, hardcoded secrets, dynamic code evaluation (eval and exec style calls), and weak hashing for security purposes (MD5 and SHA1).
+12. THE Semgrep Ruleset SHALL include rules for Python and for JavaScript or TypeScript, and each rule SHALL have a unique `id` and a `severity`.
 
 ### Requirement 7: Findings Schema and Normalizer
 
@@ -172,7 +171,7 @@ AI prioritization, fix generation, the dashboard, and static-site deploy are out
 1. THE Worker SHALL delete the Clone Directory after every Job that created one, whether the Job completed, failed, timed out, or raised an exception.
 2. WHEN the Worker receives a shutdown request during a Job, THE Worker SHALL delete the Clone Directory before exit.
 3. IF deletion of the Clone Directory fails, THEN THE Worker SHALL log an error with the Job ID and mark the directory for removal at the next startup purge.
-4. WHEN the Worker starts, THE Worker SHALL delete all Clone Directories and scanner scratch files found under the Temp Volume, except the Trivy Cache Directory, before seeding the Trivy Cache Directory under Requirement 6 criterion 11.
+4. WHEN the Worker starts, THE Worker SHALL delete all Clone Directories and scanner scratch files found under the Temp Volume, before accepting any Job. The purge does not touch the Trivy DB Directory, which is outside the Temp Volume.
 5. THE Worker SHALL perform cleanup in a `finally` construct so that cleanup runs before the final status write is acknowledged as done.
 
 ### Requirement 9: Stuck Job Recovery
@@ -236,7 +235,7 @@ The Stage 1 tests that assert the exact response body of `GET /jobs/{job_id}` (`
 
 1. THE Docker Compose configuration SHALL attach Redis only to an internal network (`internal: true`) that has no route to the internet.
 2. THE `worker` service SHALL be attached to the internal network for Redis access and to an egress network that allows general outbound HTTPS, with no per-host allow-list and no egress proxy.
-3. THE Worker image SHALL include the Semgrep Ruleset and the Trivy vulnerability database at build time, and THE Worker SHALL copy the Trivy database into the Trivy Cache Directory at startup under Requirement 6 criterion 11, so that no Scan Phase step downloads data.
+3. THE Worker image SHALL include the Semgrep Ruleset and the Trivy vulnerability database at build time as read-only content (root-owned, world-readable, not writable by the Worker UID), and THE Worker SHALL use the Trivy database in place from the Trivy DB Directory with no startup copy, so that no Scan Phase step downloads data.
 4. THE Worker SHALL run the Scan Phase with the offline flags and local rules of Requirement 6 criteria 2 and 3, so that the Scan Phase does not depend on network access.
 5. THE Worker SHALL not accept inbound connections.
 6. THE Docker Compose configuration SHALL run clone and scan in the single `worker` service, with no separate scanner service.
@@ -252,15 +251,16 @@ The Stage 1 tests that assert the exact response body of `GET /jobs/{job_id}` (`
 
 ### Requirement 14: Testing
 
-**User Story:** As a maintainer, I want automated tests that cover the normalizer, clone safety, queue state handling, and container configuration without the network, so that regressions are caught quickly and safely.
+**User Story:** As a maintainer, I want automated tests that cover the normalizer, clone safety, queue state handling, clone cleanup, and container configuration without the network, so that regressions are caught quickly and safely.
 
 #### Acceptance Criteria
 
 1. THE test suite SHALL include required unit tests and property-based tests (Hypothesis, at least 100 examples each) for the Normalizer covering Requirement 7, including severity mappings, path relativization, path-traversal rejection, line handling, message truncation, de-duplication, ordering, the 1000-Finding cap with truncation flag, malformed-result skipping, secret redaction, and the JSON round-trip property.
 2. THE test suite SHALL include required tests with a mocked subprocess layer asserting the exact git argument list, environment, and timeouts of Requirement 4.
 3. THE test suite SHALL include required tests using fakeredis covering queue consumption, malformed entries, expired Jobs, the atomic `queued` to `running` transition with two concurrent claimants, TTL preservation, no resurrection of expired keys, and the Recovery Sweep re-queue and fail paths.
-4. THE test suite SHALL include a required test that parses `docker-compose.yml` and asserts the `worker` service properties of Requirements 11 and 12, including no `env_file`, no socket mount, no `ports`, `read_only: true`, `cap_drop: [ALL]`, the `/work` tmpfs size and `uid`, `gid`, and `mode` options, the memory, CPU, and `pids_limit` values, and the Redis service attached only to the internal network.
-5. THE test suite SHALL perform no real network access and run no real Semgrep, Trivy, or git clone, except tests marked with a pytest marker `integration` that are excluded from the default test run.
+4. THE test suite SHALL include a required unit test, with mocked subprocesses, asserting that the Clone Directory is removed after a Job that succeeds, a Job that fails, a Job that times out, and a Job that raises an exception, and that a failed deletion of the Clone Directory leaves the directory marked for the startup purge.
+5. THE test suite SHALL include a required test that parses `docker-compose.yml` and asserts the `worker` service properties of Requirements 11 and 12, including no `env_file`, no socket mount, no `ports`, `read_only: true`, `cap_drop: [ALL]`, the `/work` tmpfs size and `uid`, `gid`, and `mode` options, the memory, CPU, and `pids_limit` values, and the Redis service attached only to the internal network.
+6. THE test suite SHALL perform no real network access and run no real Semgrep, Trivy, or git clone, except tests marked with a pytest marker `integration` that are excluded from the default test run.
 
 ## Assumptions and Open Questions
 
@@ -273,9 +273,12 @@ The Stage 1 tests that assert the exact response body of `GET /jobs/{job_id}` (`
 - **Clone caps**: 100 MiB (working tree plus `.git` data) and 10000 files, checked during and after clone.
 - **Timeouts**: clone 120 s, Semgrep 300 s, Trivy 300 s, block timeout 5 s. Total worst case 720 s, below the 900 s stuck timeout.
 - **Resource limits**: 2048 MiB memory, 1.0 CPU, 256 pids, 512 MiB tmpfs at `/work`. The tmpfs counts against the 2 GiB memory limit, which leaves about 1.5 GiB for processes.
-- **Trivy database size**: The Trivy database is copied into `/work` and shares the 512 MiB tmpfs with clones (up to 100 MiB each, one at a time). The image build SHALL include an assertion that the database size leaves room for a maximum-size clone and scanner scratch space. If the database plus the clone cap would not fit in 512 MiB, that is a design-phase finding to resolve before implementation.
+- **Trivy database size and placement**: A real build measured the baked database at 1782 MB (`/opt/trivy-db/db/trivy.db`; see `worker/trivy_db_sizes.txt`), which cannot fit in the 512 MiB `/work` tmpfs. The Worker therefore uses the database read-only from the image, with no startup copy. The image is large (about 2.5 to 3 GB uncompressed) and the build downloads about 1.8 GB. Docker Hub rate limits are not expected to matter. The build SHALL carry a runaway-growth guard on the database size and an image-size sanity cap (defaults in the design, recorded in `worker/IMAGE_CHECKS.md`).
+- **Trivy database access strategy**: The primary strategy (P) is normative in Requirement 6 criterion 3: read-only `/opt/trivy-db` as `--cache-dir` with `--cache-backend memory`. It is verified in the image build task under a 30 minute time box. If Trivy cannot open or use the database read-only, the contingent alternatives are tried in order. (F1) A cache directory `/work/trivy-cache` whose `db` entry is a symlink, created by the Worker at startup with no data copied, to the read-only `/opt/trivy-db/db`, with the writable parts on `/work`. (F2) A named Docker volume mounted at `/opt/trivy-db`, initialised from the image content on first use and writable by UID 10001. F2 adds a second writable mount, so it would require amending Requirement 11.4 ("exactly one writable volume") and the compose test, which needs the user's approval; if F2 is reached the task stops and asks. The chosen strategy and the evidence are recorded in `worker/IMAGE_CHECKS.md`.
+- **Trivy database staleness**: The database is baked at build time and refreshed only by rebuilding the image. Its `NextUpdate` and `UpdatedAt` values are in `metadata.json`.
+- **Memory**: The database is read from the image layer, not from tmpfs. Its pages count toward the container memory limit as page cache, which is reclaimable. The 2048 MiB limit and 512 MiB tmpfs are unchanged.
 - **Semgrep Ruleset**: A curated local set of 8 to 10 rules covering SQL injection, hardcoded secrets, dynamic code evaluation, and weak hashing, written for Python and JavaScript or TypeScript at minimum, each with an `id` and a `severity`. The Ruleset is intentionally small and is not a general-purpose security audit.
-- **Python version**: The tech steering says Python 3.13. The Worker image uses the newest CPython minor version that the pinned Semgrep release officially supports (per Semgrep package metadata or documentation at build time), so it uses 3.13 only if Semgrep supports it. The API image stays `python:3.11-slim` and `backend/Dockerfile` is not changed.
+- **Python version**: The tech steering says Python 3.13. By user direction, the Worker image uses `python:3.12-slim` with `semgrep==1.187.0` pinned, which deviates from the steering value 3.13 on purpose. The API image stays `python:3.11-slim` and `backend/Dockerfile` is not changed.
 - **Severity mapping**: Semgrep ERROR to high, WARNING to medium, INFO to low. No Semgrep result maps to critical. Trivy UNKNOWN maps to info.
 - **Findings cap**: 1000 findings, message cap 500 characters, error cap 200 characters.
 - **Findings summary**: `findings_summary` is included as an extra count per Severity for the dashboard.
@@ -286,4 +289,4 @@ The Stage 1 tests that assert the exact response body of `GET /jobs/{job_id}` (`
 
 ### Open Questions
 
-1. **Semgrep release**: Which exact Semgrep release is pinned in the Worker image? The pin determines the Worker's Python minor version (see Assumptions, Python version).
+No open questions.

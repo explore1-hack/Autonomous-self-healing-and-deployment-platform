@@ -1,0 +1,4 @@
+semgrep==1.187.0
+redis==8.2.0
+pydantic==2.14.4
+pydantic-settings==2.16.3

@@ -1,0 +1,5 @@
+﻿bytes=381952663
+MB(MiB)=364.3
+MB(decimal)=382
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+scanner-worker:dev   0af24dad6132       3.06GB          382MB        

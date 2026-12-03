@@ -1,0 +1,16 @@
+rules:
+  - id: javascript-sql-injection-string-concat
+    message: >
+      Possible SQL injection: a SQL string built with string concatenation or
+      a template literal containing a variable is passed to a database query
+      call. Use parameterized queries (placeholders) instead.
+    severity: ERROR
+    languages: [javascript, typescript]
+    pattern-either:
+      - pattern: $DB.query("..." + $X, ...)
+      - pattern: $DB.query(`...${$X}...`, ...)
+      - pattern: $DB.execute("..." + $X, ...)
+      - pattern: $DB.execute(`...${$X}...`, ...)
+    metadata:
+      category: security
+      cwe: "CWE-89"

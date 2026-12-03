@@ -1,0 +1,61 @@
+trivy_exit=0
+--- stderr ---
+--- summary ---
+secret_value_present_in_output: False False
+top-level keys: ['ArtifactName', 'ArtifactType', 'CreatedAt', 'ReportID', 'Results', 'SchemaVersion', 'Trivy']
+RESULT {'Target': 'requirements.txt', 'Class': 'lang-pkgs', 'Type': 'pip'} keys= ['Class', 'Packages', 'Target', 'Type', 'Vulnerabilities']
+  VULN CVE-2019-14234 django 2.2.0 1.11.23, 2.1.11, 2.2.4 CRITICAL
+  VULN CVE-2019-19844 django 2.2.0 1.11.27, 2.2.9, 3.0.1 CRITICAL
+  VULN CVE-2020-7471 django 2.2.0 1.11.28, 2.2.10, 3.0.3 CRITICAL
+  VULN CVE-2022-28346 django 2.2.0 2.2.28, 3.2.13, 4.0.4 CRITICAL
+  VULN CVE-2022-28347 django 2.2.0 2.2.28, 3.2.13, 4.0.4 CRITICAL
+  VULN CVE-2025-64459 django 2.2.0 5.2.8, 5.1.14, 4.2.26 CRITICAL
+  VULN CVE-2019-14232 django 2.2.0 1.11.23, 2.1.11, 2.2.4 HIGH
+  VULN CVE-2019-14233 django 2.2.0 1.11.23, 2.1.11, 2.2.4 HIGH
+  VULN CVE-2019-14235 django 2.2.0 1.11.23, 2.1.11, 2.2.4 HIGH
+  VULN CVE-2019-19118 django 2.2.0 2.1.15, 2.2.8 HIGH
+  VULN CVE-2020-13254 django 2.2.0 2.2.13, 3.0.7 HIGH
+  VULN CVE-2020-24583 django 2.2.0 2.2.16, 3.0.10, 3.1.1 HIGH
+  VULN CVE-2020-9402 django 2.2.0 1.11.29, 2.2.11, 3.0.4 HIGH
+  VULN CVE-2021-31542 django 2.2.0 2.2.21, 3.1.9, 3.2.1 HIGH
+  VULN CVE-2021-33571 django 2.2.0 2.2.24, 3.1.12, 3.2.4 HIGH
+  VULN CVE-2021-45115 django 2.2.0 2.2.26, 3.2.11, 4.0.1 HIGH
+  VULN CVE-2021-45116 django 2.2.0 2.2.26, 3.2.11, 4.0.1 HIGH
+  VULN CVE-2022-23833 django 2.2.0 2.2.27, 3.2.12, 4.0.2 HIGH
+  VULN CVE-2022-36359 django 2.2.0 3.2.15, 4.0.7 HIGH
+  VULN CVE-2025-57833 django 2.2.0 4.2.24, 5.1.12, 5.2.6 HIGH
+  VULN CVE-2025-64458 django 2.2.0 5.2.8, 5.1.14, 4.2.26 HIGH
+  VULN CVE-2026-15307 django 2.2.0 5.2.17, 6.0.8 HIGH
+  VULN CVE-2019-11358 django 2.2.0 2.1.9, 2.2.2 MEDIUM
+  VULN CVE-2019-12308 django 2.2.0 1.11.21, 2.1.9, 2.2.2 MEDIUM
+  VULN CVE-2019-12781 django 2.2.0 2.1.10, 2.2.3, 1.11.22 MEDIUM
+  VULN CVE-2020-13596 django 2.2.0 2.2.13, 3.0.7 MEDIUM
+  VULN CVE-2020-24584 django 2.2.0 2.2.16, 3.0.10, 3.1.1 MEDIUM
+  VULN CVE-2021-28658 django 2.2.0 2.2.20, 3.0.14, 3.1.8 MEDIUM
+  VULN CVE-2021-32052 django 2.2.0 2.2.22, 3.1.10, 3.2.2 MEDIUM
+  VULN CVE-2021-3281 django 2.2.0 2.2.18, 3.1.6, 3.0.12 MEDIUM
+  VULN CVE-2021-33203 django 2.2.0 2.2.24, 3.1.12, 3.2.4 MEDIUM
+  VULN CVE-2021-44420 django 2.2.0 2.2.25, 3.1.14, 3.2.10 MEDIUM
+  VULN CVE-2021-45452 django 2.2.0 2.2.26, 3.2.11, 4.0.1 MEDIUM
+  VULN CVE-2022-22818 django 2.2.0 2.2.27, 3.2.12, 4.0.2 MEDIUM
+  VULN CVE-2024-45231 django 2.2.0 5.1.1, 5.0.9, 4.2.16 MEDIUM
+  VULN CVE-2025-48432 django 2.2.0 5.2.2, 5.1.10, 4.2.22 MEDIUM
+  VULN CVE-2026-15830 django 2.2.0 5.2.17, 6.0.8, 6.1.1 MEDIUM
+  VULN CVE-2026-53877 django 2.2.0 5.2.16, 6.0.7 MEDIUM
+  VULN CVE-2026-53878 django 2.2.0 5.2.16, 6.0.7 MEDIUM
+  VULN CVE-2026-48587 django 2.2.0 5.2.15, 6.0.6 LOW
+  VULN CVE-2026-48588 django 2.2.0 5.2.16, 6.0.7 LOW
+  VULN CVE-2026-6873 django 2.2.0 5.2.15, 6.0.6 LOW
+  VULN CVE-2026-8404 django 2.2.0 5.2.15, 6.0.6 LOW
+  VULN CVE-2018-18074 requests 2.19.0 2.20.0 HIGH
+  VULN CVE-2023-32681 requests 2.19.0 2.31.0 MEDIUM
+  VULN CVE-2024-35195 requests 2.19.0 2.32.0 MEDIUM
+  VULN CVE-2024-47081 requests 2.19.0 2.32.4 MEDIUM
+  VULN CVE-2026-25645 requests 2.19.0 2.33.0 MEDIUM
+RESULT {'Target': 'Dockerfile', 'Class': 'config', 'Type': 'dockerfile'} keys= ['Class', 'MisconfSummary', 'Misconfigurations', 'Target', 'Type']
+  MISCONF keys= ['CauseMetadata', 'Description', 'ID', 'Message', 'Namespace', 'PrimaryURL', 'Query', 'References', 'Resolution', 'Severity', 'Status', 'Title', 'Type'] DS-0001 None MEDIUM ':latest' tag used | Specify a tag in the 'FROM' statement for image 'ubuntu' | cause 1 1
+  MISCONF keys= ['CauseMetadata', 'Description', 'ID', 'Message', 'Namespace', 'PrimaryURL', 'Query', 'References', 'Resolution', 'Severity', 'Status', 'Title', 'Type'] DS-0002 None HIGH Image user should not be 'root' | Specify at least 1 USER command in Dockerfile with non-root user as argument | cause None None
+  MISCONF keys= ['CauseMetadata', 'Description', 'ID', 'Message', 'Namespace', 'PrimaryURL', 'Query', 'References', 'Resolution', 'Severity', 'Status', 'Title', 'Type'] DS-0026 None LOW No HEALTHCHECK defined | Add HEALTHCHECK instruction in your Dockerfile | cause None None
+RESULT {'Target': 'config2.py', 'Class': 'secret', 'Type': None} keys= ['Class', 'Secrets', 'Target']
+  SECRET keys= ['Category', 'Code', 'EndLine', 'Match', 'Offset', 'RuleID', 'Severity', 'StartLine', 'Title'] aws-access-key-id AWS CRITICAL AWS Access Key ID 1 1 Match= AWS_ACCESS_KEY_ID = "********************"
+--- db writes check ---

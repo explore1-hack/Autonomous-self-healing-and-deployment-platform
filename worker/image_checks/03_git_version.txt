@@ -1,0 +1,2 @@
+git version 2.47.3
+exit=0

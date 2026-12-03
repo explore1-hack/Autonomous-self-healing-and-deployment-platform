@@ -1,0 +1,8 @@
+Target requirements.txt
+VULN keys ['CVSS', 'CweIDs', 'DataSource', 'Description', 'Fingerprint', 'FixedVersion', 'InstalledVersion', 'LastModifiedDate', 'PkgIdentifier', 'PkgName', 'PrimaryURL', 'PublishedDate', 'References', 'Severity', 'SeveritySource', 'Status', 'Title', 'VendorIDs', 'VendorSeverity', 'VulnerabilityID']
+Title: 'Django: SQL injection possibility in key and index lookups for JSONField/HStore | PkgPath: None
+Target Dockerfile
+MISCONF CauseMetadata: {"Provider": "Dockerfile", "Service": "general", "StartLine": 1, "EndLine": 1, "Code": {"Lines": [{"Number": 1, "Content": "FROM ubuntu:latest", "IsCause": true, "Annotation": "", "Truncated": false, "Highlighted": "\u001b[38;5;64mFROM\u001b[0m\u001b[38;5;37m ubuntu:latest\u001b[0m", "FirstCause": true, "LastCause": true}]}}
+Status/Type/Namespace: FAIL Dockerfile Security Check builtin.dockerfile.DS001
+Target config2.py
+SECRET Code: {"Lines": [{"Number": 1, "Content": "AWS_ACCESS_KEY_ID = \"********************\"", "IsCause": true, "Annotation": "", "Truncated": false, "Highlighted": "AWS_ACCESS_KEY_ID = \"********************\"", "FirstCause": true, "LastCause": true}, {"Number": 2, "Content": "", "IsCause": false, "Annotation": "", "Truncated": false, "FirstCause": false, "LastCause": false}]}

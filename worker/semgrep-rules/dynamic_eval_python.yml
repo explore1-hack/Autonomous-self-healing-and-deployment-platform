@@ -1,0 +1,17 @@
+rules:
+  - id: python-dynamic-eval-exec
+    message: >
+      Dynamic code evaluation: eval() or exec() is called with a non-literal
+      argument. Avoid evaluating dynamically built code; use safe parsing
+      such as ast.literal_eval or explicit dispatch.
+    severity: ERROR
+    languages: [python]
+    patterns:
+      - pattern-either:
+          - pattern: eval($ARG, ...)
+          - pattern: exec($ARG, ...)
+      - pattern-not: eval("...", ...)
+      - pattern-not: exec("...", ...)
+    metadata:
+      category: security
+      cwe: "CWE-95"

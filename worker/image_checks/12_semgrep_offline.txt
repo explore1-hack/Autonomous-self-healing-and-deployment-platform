@@ -1,0 +1,43 @@
+semgrep_exit=0
+--- stderr ---
+               
+               
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé Scan Status Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+  Scanning 5 files with 8 Code rules:
+  Scanning 3 files with 5 python rules.
+                
+                
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé Scan Summary Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+Γ£à Scan completed successfully.
+ ΓÇó Findings: 7 (7 blocking)
+ ΓÇó Rules run: 5
+ ΓÇó Targets scanned: 3
+ ΓÇó Parsed lines: ~100.0%
+ ΓÇó No ignore information available
+Ran 5 rules on 3 files: 7 findings.
+--- summary ---
+secret_value_present_in_output: False False
+top-level keys: ['engine_requested', 'errors', 'paths', 'profiling_results', 'results', 'skipped_rules', 'time', 'version']
+rule-less results: 7 errors: 0
+   opt.semgrep-rules.aws-access-key-id-literal 2
+   opt.semgrep-rules.generic-hardcoded-secret-assignment 2
+   opt.semgrep-rules.python-dynamic-eval-exec 1
+   opt.semgrep-rules.python-sql-injection-string-format 1
+   opt.semgrep-rules.python-weak-hash-md5-sha1 1
+first result keys: ['check_id', 'end', 'extra', 'path', 'start'] extra keys: ['engine_kind', 'fingerprint', 'lines', 'message', 'metadata', 'severity', 'validation_state']
+path: /work/fixture/app.py start: {'line': 3, 'col': 10, 'offset': 39} severity: ERROR
+message: Possible hardcoded secret: a string literal of 8 or more characters is assigned to a variable whose name suggests a password, secret, API key, or token. Load secrets from environment variables or a secrets manager.
+
+  LINES opt.semgrep-rules.generic-hardcoded-secret-assignment /work/fixture/app.py 3 'requires login'
+  LINES opt.semgrep-rules.python-sql-injection-string-format /work/fixture/app.py 5 'requires login'
+  LINES opt.semgrep-rules.python-dynamic-eval-exec /work/fixture/app.py 6 'requires login'
+  LINES opt.semgrep-rules.python-weak-hash-md5-sha1 /work/fixture/app.py 7 'requires login'
+  LINES opt.semgrep-rules.aws-access-key-id-literal /work/fixture/config.py 1 'requires login'
+  LINES opt.semgrep-rules.generic-hardcoded-secret-assignment /work/fixture/config.py 2 'requires login'
+  LINES opt.semgrep-rules.aws-access-key-id-literal /work/fixture/config2.py 1 'requires login'
+paths: ['/work/fixture/app.py', '/work/fixture/config.py', '/work/fixture/config2.py']
+rule files: 8

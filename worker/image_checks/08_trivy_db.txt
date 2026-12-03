@@ -1,0 +1,8 @@
+1782	/opt/trivy-db
+total 1824220
+drwxr-xr-x 2 root root       4096 Dec  2 05:54 .
+drwxr-xr-x 3 root root       4096 Dec  2 05:53 ..
+-rw-r--r-- 1 root root        153 Dec  2 05:54 metadata.json
+-rw-r--r-- 1 root root 1867984896 Dec  2 01:13 trivy.db
+{"Version":2,"NextUpdate":"2026-12-03T01:05:16.495951658Z","UpdatedAt":"2026-12-02T01:05:16.495951898Z","DownloadedAt":"2026-12-02T05:54:28.081837197Z"}
+exit=0
