@@ -14,6 +14,7 @@ from app.models import (
     ErrorResponse,
     HealthResponse,
     JobRecord,
+    JobStatusResponse,
     JobSubmitRequest,
     JobSubmitResponse,
 )
@@ -78,6 +79,13 @@ def create_app() -> FastAPI:
             repo_url=request.repo_url,
             status="queued",
             created_at=created_at,
+            error=None,
+            findings=[],
+            findings_truncated=False,
+            findings_summary={"critical": 0, "high": 0, "medium": 0, "low": 0, "info": 0},
+            started_at=None,
+            finished_at=None,
+            attempts=0,
         )
         try:
             await repo.save_and_enqueue(record)
@@ -92,7 +100,7 @@ def create_app() -> FastAPI:
     # 8. GET /jobs/{job_id}
     @app.get(
         "/jobs/{job_id}",
-        response_model=JobRecord,
+        response_model=JobStatusResponse,
         responses={
             404: {"model": ErrorResponse},
             422: {"model": ErrorResponse},
@@ -123,7 +131,7 @@ def create_app() -> FastAPI:
                 status_code=404,
                 content={"error": f"Job '{job_id}' not found"},
             )
-        return record
+        return JobStatusResponse.from_record(record)
 
     # Expose repo on app.state for testability
     app.state.repo = repo

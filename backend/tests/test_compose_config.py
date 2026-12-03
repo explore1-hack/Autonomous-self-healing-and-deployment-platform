@@ -82,10 +82,11 @@ def test_redis_named_volume_at_data_declared_top_level(compose):
 
 
 def test_no_hardcoded_secrets_in_compose(compose):
-    text = COMPOSE_PATH.read_text(encoding="utf-8")
-    assert "REDIS_URL" not in text
-    for name, svc in compose["services"].items():
-        assert "environment" not in svc, f"{name} defines inline environment"
+    services = compose["services"]
+    for name in ("api", "redis"):
+        assert "environment" not in services[name], f"{name} defines inline environment"
+    # The worker gets REDIS_URL only via compose interpolation from .env.
+    assert services["worker"]["environment"]["REDIS_URL"] == "${REDIS_URL}"
 
 
 def test_dockerfile_base_image():
@@ -93,7 +94,7 @@ def test_dockerfile_base_image():
         l for l in DOCKERFILE_PATH.read_text(encoding="utf-8").splitlines()
         if l.strip().upper().startswith("FROM ")
     ][0]
-    assert first.split()[1] == "python:3.11-slim"
+    assert first.split()[1] == "python:3.13-slim"
 
 
 def test_dockerfile_non_root_user_before_cmd(dockerfile_lines):

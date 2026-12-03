@@ -142,7 +142,7 @@ Python code for the worker lives in the package `worker/scanner_worker/` (the pa
     - Tag `Feature: scan-worker, Property 11: No secret value leakage`
     - **Validates: Requirements 7.16**
 
-- [ ] 3. Implement the job store and Recovery Sweep
+- [x] 3. Implement the job store and Recovery Sweep
   - [x] 3.1 Implement `worker/scanner_worker/jobstore.py`
     - Implement `claim_job` and `finish_job` with the synchronous `redis` client and WATCH/MULTI retry loops (no Lua), `SET ... KEEPTTL` for intermediate writes, `XX` so expired keys are never recreated, and `EXPIRE 86400` only on the terminal write
     - `finish_job` only writes when `attempts`, `started_at`, and `status == "running"` still match the claim
@@ -166,25 +166,25 @@ Python code for the worker lives in the package `worker/scanner_worker/` (the pa
     - Tag `Feature: scan-worker, Property 13: TTL preserved, no resurrection`
     - **Validates: Requirements 3.7, 3.8**
 
-  - [ ] 3.5 Implement `worker/scanner_worker/recovery.py`
+  - [x] 3.5 Implement `worker/scanner_worker/recovery.py`
     - Implement `recovery_sweep(r, now)` with `scan_iter(match="job:*", count=100)` and a WATCH/MULTI compare-and-set per key
     - Re-queue a stuck `running` Job with `attempts < 2` (status `queued`, `started_at` cleared, `RPUSH jobs:queue`); fail it with `"internal_error: Worker stopped while processing the job"` when `attempts >= 2`; refresh TTL on fail
     - Include the lost-pop extension: re-push a `queued` Job older than `QUEUED_LOST_THRESHOLD_SECONDS` (300) by `created_at`
     - Never change records already `completed` or `failed`
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8_
 
-  - [ ] 3.6 Write Recovery Sweep unit tests with fakeredis
+  - [x] 3.6 Write Recovery Sweep unit tests with fakeredis
     - Create `worker/tests/test_recovery_fakeredis.py`: re-queue path (attempts 1), fail path (attempts 2), running Job younger than the timeout untouched, completed and failed Jobs untouched, a Job finishing between observation and write is not overwritten, lost-pop re-push at 300 s and no re-push below it, duplicate pop of an already-claimed Job skipped, `SCAN`-based iteration used (no `KEYS`)
     - _Requirements: 9.3, 9.4, 9.5, 9.6, 9.7, 14.3_
 
-  - [ ] 3.7 Write property test for Recovery Sweep bounds
+  - [x] 3.7 Write property test for Recovery Sweep bounds
     - Create `worker/tests/test_recovery_prop_14.py`
     - **Property 14: Recovery Sweep respects the attempt bound and never overwrites a finished job**
     - Tag `Feature: scan-worker, Property 14: Recovery Sweep attempt bound`
     - **Validates: Requirements 9.4, 9.5, 9.6**
 
-- [ ] 4. Implement the clone module
-  - [ ] 4.1 Implement `worker/scanner_worker/clone.py`
+- [x] 4. Implement the clone module
+  - [x] 4.1 Implement `worker/scanner_worker/clone.py`
     - Duplicate the Stage 1 `validate_github_url` rules (not imported from the backend) as a worker-side validator
     - Implement `clone_argv`, `base_env`, `CLONE_ENV` exactly as in the design (hooks path `/dev/null`, `credential.helper=`, `protocol.allow=never`, `protocol.https.allow=always`, `core.symlinks=false`, `--depth 1 --single-branch --no-tags --no-recurse-submodules`, `--` before the URL)
     - Implement `run_clone` with `subprocess.Popen` (argument list, `shell=False`, `start_new_session=True`), a 120 s timeout with `os.killpg`, a 1 s polling loop that enforces the 100 MiB and 10000-file caps using `os.walk(followlinks=False)` and `os.lstat`, a final post-exit cap check, and polling of the shutdown flag
@@ -192,47 +192,47 @@ Python code for the worker lives in the package `worker/scanner_worker/` (the pa
     - Never run, build, install, or import anything from the clone
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.11, 4.12, 4.13, 5.3, 5.4, 5.5, 5.11_
 
-  - [ ] 4.2 Write mocked-subprocess tests for git arguments, environment, and timeouts
+  - [x] 4.2 Write mocked-subprocess tests for git arguments, environment, and timeouts
     - Create `worker/tests/test_clone_subprocess.py` patching `subprocess.Popen`: assert the exact argv list, the exact env dict (only `HOME`, `XDG_CACHE_HOME`, `XDG_CONFIG_HOME`, `TMPDIR`, `PATH`, and the four `GIT_*` variables), `shell=False`, `start_new_session=True`, URL passed after `--`, the 120 s timeout, `killpg` on timeout giving `clone_timeout`, and no git call when the URL fails re-validation (`invalid_url`)
     - Assert stderr classification: repository not found, authentication required, ambiguous failure defaulting to `repo_not_found`, other failure to `internal_error`; assert stored messages contain no paths or env values
     - _Requirements: 4.1, 4.2, 4.4, 4.5, 4.6, 4.7, 4.8, 5.3, 5.4, 5.5, 5.10, 5.11, 14.2_
 
-  - [ ] 4.3 Write property test for git invariants
+  - [x] 4.3 Write property test for git invariants
     - Create `worker/tests/test_clone_prop_15.py`
     - **Property 15: Git invariants hold for every clone attempt**
     - Generate valid URLs; assert argv always has `--depth 1`, a literal `--` immediately before the URL, and `core.hooksPath=/dev/null`
     - Tag `Feature: scan-worker, Property 15: Git invariants`
     - **Validates: Requirements 4.1, 4.4, 4.5, 4.7**
 
-  - [ ] 4.4 Write unit tests for URL re-validation, caps, and sanitization
+  - [x] 4.4 Write unit tests for URL re-validation, caps, and sanitization
     - Create `worker/tests/test_clone_validation_sanitize.py` using `tmp_path`: worker URL validator accepts and rejects the same cases as the Stage 1 validator; the clone directory has mode `0700`; the file-count and size caps trigger `repo_too_large` (with mocked git process); `sanitize_clone` removes `.git`, symlinks (file and directory, including a cycle), FIFOs, and keeps regular files; the walk never follows symlinks
     - _Requirements: 4.1, 4.3, 4.9, 4.10, 4.11, 4.12, 14.2_
 
-- [ ] 5. Implement the scanners module
-  - [ ] 5.1 Implement `worker/scanner_worker/scanners.py`
+- [x] 5. Implement the scanners module
+  - [x] 5.1 Implement `worker/scanner_worker/scanners.py`
     - Implement `semgrep_argv` and `trivy_argv` with the exact flags from the design, the env allow-lists (`SEMGREP_SEND_METRICS=off` for Semgrep, none of `REDIS_URL` anywhere), `shell=False`, `start_new_session=True`, a 300 s process-group timeout for each tool, stdout redirected to a file under `/work/tmp` with a 50 MiB output cap, shutdown-flag polling, and exit-code handling (`scan_error`, `scan_timeout`)
     - Run Semgrep first and Trivy second; if either fails, fail the Job and store no findings; parse JSON only with a JSON parser; treat all output as untrusted data
     - Run no scanner other than Semgrep and Trivy
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 5.6, 5.7_
 
-  - [ ] 5.2 Write mocked-subprocess tests for scanners
+  - [x] 5.2 Write mocked-subprocess tests for scanners
     - Create `worker/tests/test_scanners_subprocess.py` patching `subprocess.Popen`: assert exact argv and env for both tools, the 300 s timeouts and process-group kill, sequential order, `scan_timeout` and `scan_error` classification naming the failed tool, unparseable JSON giving `scan_error`, output over the size cap giving `scan_error`, one tool failing with the other succeeding stores no findings, both succeeding with zero results gives an empty list, and no `REDIS_URL` in either env
     - _Requirements: 6.2, 6.3, 6.4, 6.5, 6.6, 6.8, 6.9, 14.2_
 
-- [ ] 6. Implement the runner, queue loop, and entrypoint
-  - [ ] 6.1 Implement `worker/scanner_worker/runner.py`
+- [x] 6. Implement the runner, queue loop, and entrypoint
+  - [x] 6.1 Implement `worker/scanner_worker/runner.py`
     - Implement `process_one_job` per the design: claim, create the clone directory, run the pipeline (re-validate URL, clone, sanitize, scan, normalize, compute `findings_summary` from the full list, set `findings_truncated`), convert `ClassifiedErrorException` and unexpected exceptions to a failed update (`internal_error: Internal error`, exception logged with `job_id` only), and call `finish_job` after the `finally` cleanup
     - Implement `remove_clone_dir`: `shutil.rmtree`, on failure log an error with the Job ID and rename the directory with a `.purge` suffix
     - Create no Clone Directory when the claim is skipped
     - _Requirements: 2.4, 3.3, 3.5, 3.6, 5.1, 5.8, 7.14, 8.1, 8.2, 8.3, 8.5_
 
-  - [ ] 6.2 Write cleanup tests
+  - [x] 6.2 Write cleanup tests
     - Create `worker/tests/test_cleanup.py` with mocked subprocesses and `tmp_path`: parametrized cases for success, failure, timeout, and unexpected exception, each asserting the Clone Directory is gone after `process_one_job` returns and that `finish_job` ran after the removal; a test with `shutil.rmtree` patched to raise `OSError` asserting the directory is renamed with `.purge`, an error is logged with the Job ID, and the startup purge then removes it; a skipped Job creates no Clone Directory
     - **Property 16: Cleanup always runs**
     - **Validates: Requirements 8.1, 8.2, 8.3, 8.5**
     - _Requirements: 2.4, 14.4_
 
-  - [ ] 6.3 Implement the queue loop, startup, and entrypoint
+  - [x] 6.3 Implement the queue loop, startup, and entrypoint
     - Create `worker/scanner_worker/queue.py` with signal handlers (SIGTERM, SIGINT set a flag), `BLPOP jobs:queue` with a 5 s timeout, UUID v4 validation of entries (discard and log a warning with the entry truncated to 64 characters), Redis reconnect backoff doubling from 1 s to 30 s, a Recovery Sweep at least every 60 s between Jobs, and exit status 0 on shutdown without popping another entry
     - Create `worker/scanner_worker/main.py` with the strict startup order: load `Settings` (exit 1 on failure), purge every clone directory and scratch file under `/work` (nothing is exempt), create the `/work` home, cache, config, and tmp directories, run the startup Recovery Sweep, then enter the loop; configure JSON logging
     - There is no Trivy DB copy; Trivy uses the read-only `/opt/trivy-db` in place. Create the `/work/trivy-cache` symlink (`db` to `/opt/trivy-db/db`, no data copied) only if task 1.4 selects strategy F1
@@ -240,68 +240,68 @@ Python code for the worker lives in the package `worker/scanner_worker/` (the pa
     - Read no secret other than `REDIS_URL`
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 8.4, 9.1, 9.2, 11.13, 11.14, 13.1_
 
-  - [ ] 6.4 Write queue loop and startup tests with fakeredis
+  - [x] 6.4 Write queue loop and startup tests with fakeredis
     - Create `worker/tests/test_queue_fakeredis.py`: malformed entries discarded with a truncated warning, expired Job (missing key) skipped without a Clone Directory, unparseable record skipped, non-queued Job skipped, idle shutdown exits 0 within the block timeout, shutdown during a Job finishes cleanup and does not pop again, Redis connection error backoff sequence 1, 2, 4 up to 30, one Job at a time, Recovery Sweep scheduling between Jobs, startup purge removes everything under `/work` (clone directories, `.purge` directories, scratch files; nothing is exempt) before the first pop, the working directories are created after the purge, missing `REDIS_URL` exits 1
     - Create `worker/tests/test_logging.py` asserting JSON-lines output fields and the status-change log entry fields
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 2.1, 2.2, 2.3, 2.4, 8.4, 9.2, 13.1, 13.2, 14.3_
 
-- [ ] 7. Checkpoint - Ensure all worker tests pass
+- [x] 7. Checkpoint - Ensure all worker tests pass
   - Run the worker suite from `worker/` with `pytest` (integration tests excluded by default)
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 8. Extend the backend API
-  - [ ] 8.1 Update `backend/app/models.py`
+- [x] 8. Extend the backend API
+  - [x] 8.1 Update `backend/app/models.py`
     - Add `Finding` (`tool`, `severity`, `file`, `line`, `rule`, `message`)
     - Extend the stored `JobRecord` with `error`, `findings`, `findings_truncated`, `findings_summary` (all five Severity keys, default zero), `started_at`, `finished_at`, `attempts`, all with defaults so Stage 1 records still load
     - Add `JobStatusResponse` (the `JobRecord` fields without `attempts`) with `from_record`
     - _Requirements: 3.1, 3.2, 10.1, 10.2, 10.6_
 
-  - [ ] 8.2 Update `backend/app/main.py` and `backend/app/repository.py` as needed
+  - [x] 8.2 Update `backend/app/main.py` and `backend/app/repository.py` as needed
     - `POST /jobs` stores a record with `error` null, `findings` empty, `findings_truncated` false, `attempts` 0, `started_at` and `finished_at` null
     - `GET /jobs/{job_id}` uses `response_model=JobStatusResponse` and returns `JobStatusResponse.from_record(record)`; keep 200, 404, 422, 503 behavior; return findings exactly as stored; the API never reads, clones, or scans repository content
     - `backend/Dockerfile` is not changed
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6_
 
-  - [ ] 8.3 Update affected Stage 1 tests
+  - [x] 8.3 Update affected Stage 1 tests
     - Inspect `backend/tests/test_app_p3.py`, `test_app_p4.py`, `test_app_p5.py`, `test_app_p6.py`, `test_models_p1.py`, `test_models_p2.py`, and the other Stage 1 tests, and change only assertions on the exact `GET /jobs/{job_id}` body or the `JobRecord` field set so they match the extended model and `JobStatusResponse` (six new fields, no `attempts`)
     - Do not modify the Stage 1 spec files under `.kiro/specs/github-repo-scanner-foundation/`
     - _Requirements: 10.1, 10.2, 10.6_
 
-  - [ ] 8.4 Write backend schema-field test
+  - [x] 8.4 Write backend schema-field test
     - Create `backend/tests/test_schema_fields.py` asserting the same literal `JobRecord` and `Finding` field lists as the worker test, and that `JobStatusResponse` has the `JobRecord` list minus `attempts`
     - The test must not import the worker package
     - _Requirements: 3.1, 7.1, 10.1, 10.6_
 
-  - [ ] 8.5 Write tests for the new API behavior
+  - [x] 8.5 Write tests for the new API behavior
     - Create `backend/tests/test_api_stage2.py` using fakeredis and `TestClient`: `POST /jobs` stores the initial Stage 2 fields (including `attempts` 0) and the response to `GET` has no `attempts`; a Stage 1 record (four fields only) returns `error` null, empty `findings`, `findings_truncated` false, all-zero `findings_summary`, null `started_at` and `finished_at`; a completed record with findings and a failed record with `error` are returned exactly as stored; 404, 422, and 503 codes unchanged
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6_
 
-- [ ] 9. Checkpoint - Ensure the full backend suite passes
+- [x] 9. Checkpoint - Ensure the full backend suite passes
   - Run the full backend suite from the repository root (`pytest backend/tests`), including the updated Stage 1 tests and the new tests
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 10. Update Docker Compose
-  - [ ] 10.1 Update `docker-compose.yml`
+- [x] 10. Update Docker Compose
+  - [x] 10.1 Update `docker-compose.yml`
     - Add networks `internal` (`internal: true`) and `egress`; attach `redis` to `internal` only; attach `api` to `internal` and `egress`; keep `api` ports, `env_file`, and `depends_on` as they are
     - Add the `worker` service: `build: ./worker`, `read_only: true`, `tmpfs: ["/work:size=512m,uid=10001,gid=10001,mode=0700"]`, `cap_drop: [ALL]`, `security_opt: ["no-new-privileges:true"]`, `mem_limit: 2048m`, `cpus: 1.0`, `pids_limit: 256`, `environment: {REDIS_URL: ${REDIS_URL}}` only, no `env_file`, no `ports`, no volumes or host paths, networks `internal` and `egress`, `depends_on` redis with `service_healthy`, `restart: unless-stopped`, `stop_grace_period: 150s`
     - Do not mount the Docker socket anywhere and do not publish Redis
     - Validate with `docker compose config`; if the Docker daemon or Compose is unavailable, report that to the user instead of claiming validation
     - _Requirements: 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9, 11.10, 11.11, 12.1, 12.2, 12.5, 12.6_
 
-  - [ ] 10.2 Write the worker compose configuration test
+  - [x] 10.2 Write the worker compose configuration test
     - Create `worker/tests/test_compose_worker_config.py` parsing the repository-root `docker-compose.yml` with `pyyaml` (path resolved relative to the test file) and asserting: `worker` service exists and is built from `./worker`; no `env_file`; `environment` contains only `REDIS_URL`; no `ports`; no `volumes`, no socket or host path anywhere in the file; `read_only: true`; `cap_drop` is `[ALL]`; `security_opt` has `no-new-privileges:true`; the `/work` tmpfs has `size=512m`, `uid=10001`, `gid=10001`, `mode=0700` and is the only writable mount; `mem_limit` 2048m, `cpus` 1.0, `pids_limit` 256; `depends_on` redis with `service_healthy`; `restart: unless-stopped`; networks `internal` (declared `internal: true`) and `egress` on the worker; redis attached only to `internal`; no separate scanner service
     - Confirm `backend/tests/test_compose_config.py` still passes unchanged
     - _Requirements: 11.1, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9, 11.10, 11.11, 12.1, 12.2, 12.5, 12.6, 14.5_
 
-- [ ] 11. Write the integration test
-  - [ ] 11.1 Write `worker/tests/integration/test_end_to_end.py`
+- [x] 11. Write the integration test
+  - [x] 11.1 Write `worker/tests/integration/test_end_to_end.py`
     - Mark every test with `@pytest.mark.integration`; the default `pytest` run must exclude it (verify with `pytest --collect-only` showing it deselected)
     - Use a tiny local fixture repository (a few files with one deliberate Semgrep rule hit, one Trivy-detectable issue, and a Dockerfile or Terraform file for misconfiguration) cloned over `file://` for the test only, with the real `git`, `semgrep`, and `trivy`; exercise scan, normalize, and `process_one_job` against fakeredis or a local Redis
     - Cover the Open Items from the design: misconfiguration results offline without the check bundle, Trivy running offline from a copied cache with no network calls, and Java dependency behavior without the Java DB
     - Run it inside the built worker image only if the Docker daemon is running (override the entrypoint, run `pytest -m integration`); if it is not running, report that the test was written but not run, and do not claim it passed
     - _Requirements: 6.1, 6.2, 6.3, 6.9, 12.4, 14.6_
 
-- [ ] 12. Final checkpoint - Ensure all tests pass
+- [x] 12. Final checkpoint - Ensure all tests pass
   - Run the worker suite (`pytest` in `worker/`) and the backend suite (`pytest backend/tests`) three consecutive times, because Hypothesis is randomized; all six runs must be green
   - Run `docker compose config` and confirm it validates; if the Docker daemon or Compose is not available, report that and do not claim validation
   - Confirm `pytest -m integration` is the only way integration tests run, and report whether they were run

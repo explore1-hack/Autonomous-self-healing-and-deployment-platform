@@ -443,6 +443,16 @@
         "executionId": "1a8484ab-2a01-40ee-8bfe-8845c443a488",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796278581944
+      },
+      {
+        "executionId": "5a1936f1-a65e-4b28-814d-ce14e4fb2ae6",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796305137701
+      },
+      {
+        "executionId": "5a1936f1-a65e-4b28-814d-ce14e4fb2ae6",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796306346801
       }
     ],
     "3.6 Write Recovery Sweep unit tests with fakeredis": [
@@ -450,6 +460,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187304615
+      },
+      {
+        "executionId": "5a1936f1-a65e-4b28-814d-ce14e4fb2ae6",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796306358522
+      },
+      {
+        "executionId": "5a1936f1-a65e-4b28-814d-ce14e4fb2ae6",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796306463743
       }
     ],
     "3.7 Write property test for Recovery Sweep bounds": [
@@ -457,6 +477,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187304677
+      },
+      {
+        "executionId": "5a1936f1-a65e-4b28-814d-ce14e4fb2ae6",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796306476001
+      },
+      {
+        "executionId": "4797907e-d734-4fb2-a5da-a3eb074288b4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796306862029
       }
     ],
     "4.1 Implement `worker/scanner_worker/clone.py`": [
@@ -464,6 +494,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187304735
+      },
+      {
+        "executionId": "f8846cb3-8815-4583-8ed6-c539a8fdb0bf",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796306956901
+      },
+      {
+        "executionId": "f8846cb3-8815-4583-8ed6-c539a8fdb0bf",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796307021945
       }
     ],
     "4.2 Write mocked-subprocess tests for git arguments, environment, and timeouts": [
@@ -471,6 +511,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187304795
+      },
+      {
+        "executionId": "f8846cb3-8815-4583-8ed6-c539a8fdb0bf",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796307030651
+      },
+      {
+        "executionId": "f8846cb3-8815-4583-8ed6-c539a8fdb0bf",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796307124627
       }
     ],
     "4.3 Write property test for git invariants": [
@@ -478,6 +528,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187304857
+      },
+      {
+        "executionId": "f8846cb3-8815-4583-8ed6-c539a8fdb0bf",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796307031756
+      },
+      {
+        "executionId": "f8846cb3-8815-4583-8ed6-c539a8fdb0bf",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796307125645
       }
     ],
     "4.4 Write unit tests for URL re-validation, caps, and sanitization": [
@@ -485,6 +545,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187304916
+      },
+      {
+        "executionId": "f8846cb3-8815-4583-8ed6-c539a8fdb0bf",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796307032070
+      },
+      {
+        "executionId": "f8846cb3-8815-4583-8ed6-c539a8fdb0bf",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796307126034
       }
     ],
     "5.1 Implement `worker/scanner_worker/scanners.py`": [
@@ -492,6 +562,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187305007
+      },
+      {
+        "executionId": "f8846cb3-8815-4583-8ed6-c539a8fdb0bf",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796307143664
+      },
+      {
+        "executionId": "f8846cb3-8815-4583-8ed6-c539a8fdb0bf",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796307236771
       }
     ],
     "5.2 Write mocked-subprocess tests for scanners": [
@@ -499,6 +579,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187305127
+      },
+      {
+        "executionId": "f8846cb3-8815-4583-8ed6-c539a8fdb0bf",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796307237029
+      },
+      {
+        "executionId": "f8846cb3-8815-4583-8ed6-c539a8fdb0bf",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796307818765
       }
     ],
     "6.1 Implement `worker/scanner_worker/runner.py`": [
@@ -506,6 +596,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187305183
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308047066
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308129024
       }
     ],
     "6.2 Write cleanup tests": [
@@ -513,6 +613,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187305257
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308333654
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308483036
       }
     ],
     "6.3 Implement the queue loop, startup, and entrypoint": [
@@ -520,6 +630,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187305317
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308147401
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308324934
       }
     ],
     "6.4 Write queue loop and startup tests with fakeredis": [
@@ -527,6 +647,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187305380
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308334565
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308479700
       }
     ],
     "7. Checkpoint - Ensure all worker tests pass": [
@@ -534,6 +664,11 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187305445
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308964553
       }
     ],
     "8.1 Update `backend/app/models.py`": [
@@ -541,6 +676,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187305541
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308047325
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308129501
       }
     ],
     "8.2 Update `backend/app/main.py` and `backend/app/repository.py` as needed": [
@@ -548,6 +693,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187305675
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308149212
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308324362
       }
     ],
     "8.3 Update affected Stage 1 tests": [
@@ -555,6 +710,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187305732
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308335718
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308481419
       }
     ],
     "8.4 Write backend schema-field test": [
@@ -562,6 +727,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187305794
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308336852
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308482442
       }
     ],
     "8.5 Write tests for the new API behavior": [
@@ -569,6 +744,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187305861
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308337235
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308480300
       }
     ],
     "9. Checkpoint - Ensure the full backend suite passes": [
@@ -576,6 +761,11 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187305929
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308964925
       }
     ],
     "10.1 Update `docker-compose.yml`": [
@@ -583,6 +773,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187305990
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308148903
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308324613
       }
     ],
     "10.2 Write the worker compose configuration test": [
@@ -590,6 +790,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187306048
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308490594
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308620639
       }
     ],
     "11.1 Write `worker/tests/integration/test_end_to_end.py`": [
@@ -597,6 +807,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187306109
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308490793
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308621059
       }
     ],
     "12. Final checkpoint - Ensure all tests pass": [
@@ -604,6 +824,16 @@
         "executionId": "d480c812-7cb2-486b-91c5-e33670316240",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796187306171
+      },
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308621433
+      },
+      {
+        "executionId": "04678862-650a-4ebf-8341-614cf393c9af",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796309703100
       }
     ],
     "1. Build and verify the worker image (before any Python worker code)": [
@@ -618,6 +848,55 @@
         "executionId": "ef4be9aa-4efe-4cde-8bfd-cbcf56889cb4",
         "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
         "timestamp": 1796277678990
+      }
+    ],
+    "3. Implement the job store and Recovery Sweep": [
+      {
+        "executionId": "4797907e-d734-4fb2-a5da-a3eb074288b4",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796306863796
+      }
+    ],
+    "4. Implement the clone module": [
+      {
+        "executionId": "f8846cb3-8815-4583-8ed6-c539a8fdb0bf",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796307126154
+      }
+    ],
+    "5. Implement the scanners module": [
+      {
+        "executionId": "f8846cb3-8815-4583-8ed6-c539a8fdb0bf",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796307818909
+      }
+    ],
+    "8. Extend the backend API": [
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308482610
+      }
+    ],
+    "6. Implement the runner, queue loop, and entrypoint": [
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308483121
+      }
+    ],
+    "10. Update Docker Compose": [
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308620771
+      }
+    ],
+    "11. Write the integration test": [
+      {
+        "executionId": "62047c48-3c02-4f33-a31a-b5a93cba90fa",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796308621212
       }
     ]
   }

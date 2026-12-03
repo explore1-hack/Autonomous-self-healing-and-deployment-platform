@@ -1,7 +1,7 @@
 import re
 from urllib.parse import urlparse
 
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, Field, field_validator
 
 _SEGMENT_RE = re.compile(r'^[A-Za-z0-9_.\-]+$')
 
@@ -75,11 +75,70 @@ class JobSubmitRequest(BaseModel):
         return v
 
 
+SEVERITIES = ("critical", "high", "medium", "low", "info")
+
+
+def _zero_summary() -> dict[str, int]:
+    return {s: 0 for s in SEVERITIES}
+
+
+def _fill_summary(v):
+    """Fill missing severity keys with 0 (stored summaries may be partial)."""
+    if isinstance(v, dict):
+        filled = _zero_summary()
+        filled.update(v)
+        return filled
+    return v
+
+
+class Finding(BaseModel):
+    tool: str
+    severity: str
+    file: str
+    line: int | None = None
+    rule: str
+    message: str
+
+
 class JobRecord(BaseModel):
     job_id: str
     repo_url: str
     status: str    # "queued" | "running" | "completed" | "failed"
     created_at: str  # ISO 8601 UTC, e.g. "2024-01-15T12:00:00Z"
+    error: str | None = None
+    findings: list[Finding] = Field(default_factory=list)
+    findings_truncated: bool = False
+    findings_summary: dict[str, int] = Field(default_factory=_zero_summary)
+    started_at: str | None = None
+    finished_at: str | None = None
+    attempts: int = 0
+
+    @field_validator("findings_summary", mode="before")
+    @classmethod
+    def _fill_missing_severities(cls, v):
+        return _fill_summary(v)
+
+
+class JobStatusResponse(BaseModel):
+    job_id: str
+    repo_url: str
+    status: str
+    created_at: str
+    error: str | None = None
+    findings: list[Finding] = Field(default_factory=list)
+    findings_truncated: bool = False
+    findings_summary: dict[str, int] = Field(default_factory=_zero_summary)
+    started_at: str | None = None
+    finished_at: str | None = None
+
+    @field_validator("findings_summary", mode="before")
+    @classmethod
+    def _fill_missing_severities(cls, v):
+        return _fill_summary(v)
+
+    @classmethod
+    def from_record(cls, record: JobRecord) -> "JobStatusResponse":
+        return cls(**record.model_dump(exclude={"attempts"}))
 
 
 class JobSubmitResponse(BaseModel):

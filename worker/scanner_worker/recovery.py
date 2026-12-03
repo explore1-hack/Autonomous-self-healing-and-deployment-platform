@@ -1,8 +1,8 @@
-"""Recovery sweep: re-queue or fail stuck running jobs, re-push lost queued jobs.
+"""Recovery Sweep: re-queue or fail stuck running jobs, re-push lost queued jobs.
 
-Each key is handled with WATCH/MULTI (compare-and-set on the observed record),
-SET ... XX KEEPTTL, bounded retries. Records are parsed with jobstore._parse.
-Keys are enumerated with SCAN (never KEYS).
+Keys are enumerated with SCAN (never KEYS). Each change is a WATCH/MULTI
+compare-and-set on the observed status/started_at, so a record that moved on
+(finished, re-claimed, expired) between read and EXEC is left untouched.
 """
 
 import json
@@ -22,11 +22,15 @@ from scanner_worker.config import (
 )
 from scanner_worker.jobstore import MAX_WATCH_RETRIES, _log_transition, _parse, iso
 
+__all__ = ["SweepSummary", "recovery_sweep"]
+
 log = logging.getLogger("scanner_worker.recovery")
 
 STUCK_ERROR = "internal_error: Worker stopped while processing the job"
-# LPOS scan bound for the "already in queue" check; the queue is expected to be tiny.
-LPOS_MAXLEN = 10_000
+
+# Lost-pop duplicate guard: only the first N queue entries are searched for the
+# job id. A job deeper than this may be pushed again; duplicates are harmless.
+LPOS_MAXLEN = 1000
 
 
 @dataclass
@@ -37,18 +41,19 @@ class SweepSummary:
     skipped: int = 0
 
 
-def _parse_ts(value: str | None) -> datetime | None:
+def _parse_ts(value: str | None) -> float | None:
     if not value:
         return None
     try:
-        dt = datetime.fromisoformat(value)
-    except ValueError:
+        dt = datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ")
+    except (ValueError, TypeError):
         return None
-    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    return dt.replace(tzinfo=timezone.utc).timestamp()
 
 
-def _sweep_key(r: redis.Redis, key: str, job_id_hint: str, now: datetime, summary: SweepSummary) -> None:
-    extra = {"job_id": job_id_hint}
+def _sweep_key(r: redis.Redis, key: str, now: float, summary: SweepSummary) -> None:
+    job_id = key.removeprefix("job:")
+    extra = {"job_id": job_id}
     with r.pipeline() as pipe:
         for _ in range(MAX_WATCH_RETRIES):
             try:
@@ -64,43 +69,50 @@ def _sweep_key(r: redis.Redis, key: str, job_id_hint: str, now: datetime, summar
                     summary.skipped += 1
                     return
                 data, record = parsed
-                job_id = data.get("job_id") or job_id_hint
-                extra = {"job_id": job_id}
                 action = None
                 if record.status == "running":
                     started = _parse_ts(record.started_at)
                     if started is None:
-                        log.error("running job has unparseable started_at, skipping", extra=extra)
+                        pipe.unwatch()
+                        log.warning("running job has unparseable started_at, skipping", extra=extra)
                         summary.skipped += 1
-                    elif (now - started).total_seconds() >= STUCK_JOB_TIMEOUT_SECONDS:
+                        return
+                    if now - started >= STUCK_JOB_TIMEOUT_SECONDS:
                         action = "fail" if record.attempts >= MAX_ATTEMPTS else "requeue"
                 elif record.status == "queued":
                     created = _parse_ts(record.created_at)
                     if created is None:
-                        log.error("queued job has unparseable created_at, skipping", extra=extra)
+                        pipe.unwatch()
+                        log.warning("queued job has unparseable created_at, skipping", extra=extra)
                         summary.skipped += 1
-                    elif (now - created).total_seconds() > QUEUED_LOST_THRESHOLD_SECONDS:
-                        # Re-push only if the id is not already in the list, so a job
-                        # waiting in the queue is not pushed again on every sweep.
-                        if pipe.lpos(JOBS_QUEUE_KEY, job_id, maxlen=LPOS_MAXLEN) is None:
+                        return
+                    if now - created > QUEUED_LOST_THRESHOLD_SECONDS:
+                        # Skip if the id is already waiting in the queue, so a
+                        # long backlog does not get a new duplicate each sweep.
+                        if r.lpos(JOBS_QUEUE_KEY, job_id, maxlen=LPOS_MAXLEN) is None:
                             action = "repush"
                 if action is None:
                     pipe.unwatch()
                     return
-
                 pipe.multi()
                 if action == "fail":
-                    data.update(status="failed", error=STUCK_ERROR, findings=[], finished_at=iso(now))
+                    data.update(
+                        status="failed",
+                        error=STUCK_ERROR,
+                        findings=[],
+                        finished_at=iso(datetime.fromtimestamp(now, timezone.utc)),
+                    )
                     pipe.set(key, json.dumps(data), xx=True, keepttl=True)
                     pipe.expire(key, JOB_TTL_SECONDS)
                 elif action == "requeue":
                     data.update(status="queued", started_at=None)
                     pipe.set(key, json.dumps(data), xx=True, keepttl=True)
                     pipe.rpush(JOBS_QUEUE_KEY, job_id)
-                else:  # repush: record unchanged, WATCH still guards against a claim race
+                else:  # repush: record unchanged, WATCH guarantees it is still queued
                     pipe.rpush(JOBS_QUEUE_KEY, job_id)
-                pipe.execute()
-
+                result = pipe.execute()
+                if action != "repush" and (not result or not result[0]):
+                    return  # key expired between GET and EXEC; XX wrote nothing
                 if action == "fail":
                     summary.failed += 1
                     _log_transition(job_id, "running", "failed", "internal_error")
@@ -109,10 +121,7 @@ def _sweep_key(r: redis.Redis, key: str, job_id_hint: str, now: datetime, summar
                     _log_transition(job_id, "running", "queued")
                 else:
                     summary.repushed += 1
-                    log.info(
-                        "lost queued job re-pushed",
-                        extra={"job_id": job_id, "prev_status": "queued", "new_status": "queued"},
-                    )
+                    log.info("queued job re-pushed (lost pop)", extra={**extra, "prev_status": "queued", "new_status": "queued"})
                 return
             except redis.WatchError:
                 continue
@@ -120,21 +129,11 @@ def _sweep_key(r: redis.Redis, key: str, job_id_hint: str, now: datetime, summar
     summary.skipped += 1
 
 
-def recovery_sweep(r: redis.Redis, now: datetime) -> SweepSummary:
-    """Run one sweep over all job records. `now` is a timezone-aware datetime."""
+def recovery_sweep(r: redis.Redis, now: float) -> SweepSummary:
+    """Run one sweep. `now` is epoch seconds (injected)."""
     summary = SweepSummary()
-    prefix = JOB_KEY_FMT.format(job_id="")
-    for key in r.scan_iter(match=JOB_KEY_FMT.format(job_id="*"), count=100):
-        key = key.decode() if isinstance(key, bytes) else key
-        try:
-            _sweep_key(r, key, key[len(prefix):], now, summary)
-        except redis.RedisError:
-            raise
-        except Exception:  # one bad record must not abort the sweep
-            log.exception("sweep error on record", extra={"job_id": key[len(prefix):]})
-            summary.skipped += 1
-    log.info(
-        "recovery sweep done: requeued=%d failed=%d repushed=%d skipped=%d",
-        summary.requeued, summary.failed, summary.repushed, summary.skipped,
-    )
+    for key in r.scan_iter(match="job:*", count=100):
+        if isinstance(key, bytes):
+            key = key.decode()
+        _sweep_key(r, key, now, summary)
     return summary
