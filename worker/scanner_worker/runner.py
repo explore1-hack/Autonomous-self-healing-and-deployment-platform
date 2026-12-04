@@ -5,6 +5,7 @@ Cloned code is only read by the static analysis tools; never executed.
 """
 import logging
 import os
+import re
 import shutil
 from typing import Callable
 
@@ -31,6 +32,17 @@ from scanner_worker.normalizer import normalize_with_summary
 from scanner_worker.snippets import capture_snippets
 
 log = logging.getLogger("scanner_worker.runner")
+
+
+_CRED_RE = re.compile(r"(://)[^/@\s]*@")
+_PATH_RE = re.compile(r"/(?:work|opt|tmp|app)(?:/[^\s'\"]*)?")
+
+
+def scrub_stderr(text: str, limit: int = 500) -> str:
+    """Last `limit` chars of tool stderr, container paths and URL credentials removed."""
+    out = _CRED_RE.sub(r"\1", text or "")
+    out = _PATH_RE.sub("<path>", out)
+    return out[-limit:]
 
 
 def remove_clone_dir(path: str, job_id: str) -> bool:
@@ -76,9 +88,12 @@ def process_one_job(
         k: v for k, v in (("popen", popen), ("clock", clock), ("sleep", sleep)) if v is not None
     }
 
-    def log_stderr(*args):
-        # Server-side only, never stored; no repo content beyond capped tool stderr.
-        log.warning("tool stderr captured", extra={"job_id": job_id})
+    def log_stderr(tool: str, text: str):
+        # Server-side only, never stored on the job.
+        log.warning(
+            "tool stderr captured: tool=%s text=%s", tool, scrub_stderr(text),
+            extra={"job_id": job_id, "tool": tool},
+        )
 
     clone_dir = None
     outcome: Outcome

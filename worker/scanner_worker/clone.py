@@ -263,7 +263,7 @@ def run_clone(
     clock: Callable[[], float] = time.monotonic,
     sleep: Callable[[float], None] = time.sleep,
     timeout: float = CLONE_TIMEOUT_SECONDS,
-    log_stderr: Callable[[str], None] | None = None,
+    log_stderr: Callable[[str, str], None] | None = None,
 ) -> None:
     """Shallow-clone `url` into `dest`. Raises ClassifiedErrorException on failure.
 
@@ -314,5 +314,5 @@ def run_clone(
         if proc.returncode != 0:
             stderr = _read_stderr(err_file)
             if log_stderr is not None:
-                log_stderr(stderr)  # server-side only; never stored in the record
+                log_stderr("git", stderr)  # server-side only; never stored in the record
             _raise(classify_git_stderr(stderr))

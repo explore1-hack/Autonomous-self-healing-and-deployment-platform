@@ -202,7 +202,7 @@ def test_stored_error_strings_leak_nothing(tmp_path, monkeypatch):
     logged = []
     with pytest.raises(ClassifiedErrorException) as ei:
         clone.run_clone(URL, str(tmp_path / "d"), popen=popen, sleep=lambda s: None,
-                        clock=FakeClock(), log_stderr=logged.append)
+                        clock=FakeClock(), log_stderr=lambda tool, text: logged.append(text))
     assert logged and "hunter2" in logged[0]  # server-side log only
     text = format_error(_err_obj(ei.value))
     for bad in ("/work", "/opt", "/tmp", "hunter2", "secret-host", "redis://", "github.com", "@"):

@@ -50,7 +50,13 @@ def is_uuid_v4(value: str) -> bool:
 
 
 def make_redis_client(redis_url: str) -> redis.Redis:
-    return redis.Redis.from_url(redis_url, decode_responses=True)
+    return redis.Redis.from_url(
+        redis_url,
+        decode_responses=True,
+        socket_timeout=BLPOP_TIMEOUT_SECONDS + 10,
+        socket_connect_timeout=5,
+        health_check_interval=30,
+    )
 
 
 def run_queue_loop(
@@ -86,7 +92,12 @@ def run_queue_loop(
                 sweep_due_at = clock() + RECOVERY_SWEEP_INTERVAL_SECONDS
                 if shutdown():
                     return 0
-            popped = r.blpop(JOBS_QUEUE_KEY, timeout=BLPOP_TIMEOUT_SECONDS)
+            try:
+                popped = r.blpop(JOBS_QUEUE_KEY, timeout=BLPOP_TIMEOUT_SECONDS)
+            except redis.TimeoutError:
+                # Read timeout on an otherwise healthy connection: idle poll.
+                backoff = BACKOFF_START_SECONDS
+                continue
             backoff = BACKOFF_START_SECONDS
             if popped is None:
                 continue

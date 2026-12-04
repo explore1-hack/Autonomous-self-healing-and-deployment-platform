@@ -135,5 +135,7 @@ def recovery_sweep(r: redis.Redis, now: float) -> SweepSummary:
     for key in r.scan_iter(match="job:*", count=100):
         if isinstance(key, bytes):
             key = key.decode()
+        if key.endswith(":snippets") or ":" in key.removeprefix("job:"):
+            continue
         _sweep_key(r, key, now, summary)
     return summary

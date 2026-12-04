@@ -37,7 +37,7 @@ Add a Report_Builder module, a framework-free one-page UI, and the API routes an
     - 409 on non-Finished_Jobs, plus Content-Disposition and CSP headers on both report endpoints
     - _Requirements: 4.2, 5.1, 5.2, 5.3, 5.8, 8.3, 8.5_
 
-- [-] 3. Final checkpoint - Verify full stack
+- [x] 3. Final checkpoint - Verify full stack
   - Run the full backend test suite once
   - Clear any `REDIS_URL` in the shell, then rebuild the api image with `docker compose up -d --build api`
   - Smoke-test `/`, a real scan, and both report downloads against the running stack

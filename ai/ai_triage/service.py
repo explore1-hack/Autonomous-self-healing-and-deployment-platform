@@ -189,7 +189,13 @@ def process_one_job(
 
 
 def _default_redis_factory(url: str) -> redis.Redis:
-    return redis.Redis.from_url(url, decode_responses=True)
+    return redis.Redis.from_url(
+        url,
+        decode_responses=True,
+        socket_timeout=BLPOP_TIMEOUT_SECONDS + 10,
+        socket_connect_timeout=5,
+        health_check_interval=30,
+    )
 
 
 def _connect(
@@ -260,7 +266,10 @@ def main(
                     log.error("recovery sweep failed: %s", type(exc).__name__)
                 if _shutdown_requested:
                     break
-            popped = r.blpop(AI_QUEUE_KEY, timeout=BLPOP_TIMEOUT_SECONDS)
+            try:
+                popped = r.blpop(AI_QUEUE_KEY, timeout=BLPOP_TIMEOUT_SECONDS)
+            except redis.TimeoutError:
+                continue  # read timeout on a healthy connection: idle poll
             if popped is None:
                 continue
             popped_id = popped[1]
