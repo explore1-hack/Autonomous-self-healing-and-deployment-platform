@@ -1,7 +1,8 @@
 import re
+from typing import Literal
 from urllib.parse import urlparse
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 _SEGMENT_RE = re.compile(r'^[A-Za-z0-9_.\-]+$')
 
@@ -100,6 +101,26 @@ class Finding(BaseModel):
     message: str
 
 
+AiStatus = Literal["pending", "running", "done", "failed", "skipped"]
+
+
+class TriageItem(BaseModel):
+    finding_index: int
+    rank: int
+    explanation: str
+    diff: str | None = None
+
+
+class TriageResult(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
+    model: str
+    cached: bool
+    prompt_version: str
+    items: list[TriageItem]
+    generated_at: str
+
+
 class JobRecord(BaseModel):
     job_id: str
     repo_url: str
@@ -112,6 +133,9 @@ class JobRecord(BaseModel):
     started_at: str | None = None
     finished_at: str | None = None
     attempts: int = 0
+    ai_status: AiStatus | None = None
+    ai_error: str | None = None
+    ai: TriageResult | None = None
 
     @field_validator("findings_summary", mode="before")
     @classmethod
@@ -130,6 +154,9 @@ class JobStatusResponse(BaseModel):
     findings_summary: dict[str, int] = Field(default_factory=_zero_summary)
     started_at: str | None = None
     finished_at: str | None = None
+    ai_status: AiStatus | None = None
+    ai_error: str | None = None
+    ai: TriageResult | None = None
 
     @field_validator("findings_summary", mode="before")
     @classmethod

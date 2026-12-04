@@ -3,7 +3,7 @@
 The worker models in ``scanner_worker/models.py`` deliberately duplicate the
 backend models in ``backend/app/models.py`` so the worker never imports the
 backend package. This test and ``backend/tests/test_schema_fields.py`` must be
-updated together whenever the schema changes.
+updated together with ``ai/tests/test_models_schema.py`` whenever the schema changes.
 
 Validates: Requirements 3.1, 7.1
 """
@@ -28,6 +28,9 @@ def test_job_record_fields():
         "started_at",
         "finished_at",
         "attempts",
+        "ai_status",
+        "ai_error",
+        "ai",
     ]
 
 

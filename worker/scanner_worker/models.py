@@ -26,3 +26,6 @@ class JobRecord(BaseModel):
     started_at: str | None = None
     finished_at: str | None = None
     attempts: int = 0
+    ai_status: str | None = None
+    ai_error: str | None = None
+    ai: dict | None = None

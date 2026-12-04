@@ -1,0 +1,411 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create build inputs": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312880567
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312906518
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313028516
+      }
+    ],
+    "1.2 Build the image and check the import": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312880916
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313235138
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313983926
+      }
+    ],
+    "2.1 Implement `config.py`, `models.py`, `errors.py`, `logging_setup.py` in `ai/ai_triage/`": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312881006
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313036488
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313222006
+      }
+    ],
+    "2.2 Implement `validator.py`": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312881082
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313235876
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313984241
+      }
+    ],
+    "2.3 Implement `prompt.py`": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312881175
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313237163
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313984613
+      }
+    ],
+    "2.4 Implement `cache.py`": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312881293
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313237831
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313984807
+      }
+    ],
+    "2.5 Implement `llm_client.py`": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312881362
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313238395
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313985051
+      }
+    ],
+    "2.6 Implement `store.py` and `recovery.py`": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312881441
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796314009400
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796314311080
+      }
+    ],
+    "2.7 Implement `service.py` and `__main__.py`": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312881516
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796314328777
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796314558250
+      }
+    ],
+    "3.1 Implement `worker/scanner_worker/snippets.py`": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312881583
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312906902
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313028826
+      }
+    ],
+    "3.2 Update `models.py`, `jobstore.py`, `runner.py` in `worker/scanner_worker/`": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312881667
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313036976
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313222310
+      }
+    ],
+    "4.1 Update `backend/app/models.py` (and `main.py` or `repository.py` only if needed)": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312881739
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312907947
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313029022
+      }
+    ],
+    "5.1 Update `docker-compose.yml` and `.env.example`": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312881807
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312908264
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313029402
+      }
+    ],
+    "6.1 Validator tests": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312881880
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796314006931
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796314310487
+      }
+    ],
+    "6.2 Prompt and LLM client tests": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312881952
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796314007345
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796314310818
+      }
+    ],
+    "6.3 Cache, store, recovery, and service tests": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312882027
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796314559274
+      }
+    ],
+    "6.4 Worker snippet tests": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312882110
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313039537
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313222809
+      }
+    ],
+    "6.5 Update worker tests for the hand-off": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312882185
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796314009673
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796314311232
+      }
+    ],
+    "6.6 Backend API tests": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312882276
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313039082
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313223883
+      }
+    ],
+    "6.7 Update the three schema-field tests together": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312882332
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796314008365
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796314311370
+      }
+    ],
+    "6.8 Compose configuration tests": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312882400
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313038585
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313224429
+      }
+    ],
+    "6.9 AI integration smoke test (no real LLM)": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312882473
+      },
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796314559972
+      }
+    ],
+    "7. Final checkpoint - Run everything once": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796312882547
+      }
+    ],
+    "4. Implement the backend API changes": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313029161
+      }
+    ],
+    "5. Update configuration and Compose": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313029547
+      }
+    ],
+    "3. Implement the Worker changes": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313222371
+      }
+    ],
+    "1. Create the `ai/` skeleton and build the image": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796313984113
+      }
+    ],
+    "2. Implement the AI service modules": [
+      {
+        "executionId": "aa014ba5-e799-4205-8ca3-212d7556b2c0",
+        "chatSessionId": "sess_706037e7-28f0-47c3-887f-4c8032cf1f02",
+        "timestamp": 1796314558329
+      }
+    ]
+  }
+}

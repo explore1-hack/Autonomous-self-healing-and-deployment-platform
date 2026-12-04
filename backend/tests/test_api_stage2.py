@@ -28,7 +28,9 @@ ZERO = {"critical": 0, "high": 0, "medium": 0, "low": 0, "info": 0}
 PUBLIC_KEYS = {
     "job_id", "repo_url", "status", "created_at", "error", "findings",
     "findings_truncated", "findings_summary", "started_at", "finished_at",
+    "ai_status", "ai_error", "ai",
 }
+AI_NULLS = {"ai_status": None, "ai_error": None, "ai": None}
 
 
 @pytest.fixture
@@ -62,7 +64,7 @@ def _base(**extra):
     return d
 
 
-def test_post_stores_initial_stage2_fields_and_get_has_ten_keys(client, fake):
+def test_post_stores_initial_stage2_fields_and_get_has_thirteen_keys(client, fake):
     job_id = client.post("/jobs", json=VALID).json()["job_id"]
     raw = _raw(client, fake, job_id)
     assert raw["error"] is None
@@ -116,7 +118,7 @@ def test_completed_record_returned_as_stored(client, fake):
     )
     _put(client, fake, rec)
     body = client.get(f"/jobs/{rec['job_id']}").json()
-    expected = {k: v for k, v in rec.items() if k != "attempts"}
+    expected = {**AI_NULLS, **{k: v for k, v in rec.items() if k != "attempts"}}
     assert body == expected
 
 
@@ -133,7 +135,7 @@ def test_failed_record_returned_as_stored(client, fake):
     )
     _put(client, fake, rec)
     body = client.get(f"/jobs/{rec['job_id']}").json()
-    assert body == {k: v for k, v in rec.items() if k != "attempts"}
+    assert body == {**AI_NULLS, **{k: v for k, v in rec.items() if k != "attempts"}}
 
 
 def test_unknown_uuid_returns_404(client):

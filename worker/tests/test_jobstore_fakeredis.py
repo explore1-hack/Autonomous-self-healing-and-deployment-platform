@@ -349,3 +349,93 @@ def test_finish_gives_up_after_max_retries(r, monkeypatch, caplog):
 
 def test_module_exports_clock_helpers():
     assert jobstore.iso(T1) == "2026-01-02T03:04:05Z"
+
+
+# ---- AI hand-off (ai-triage Req 1, 2.9, 12.5) ----
+
+SNIPKEY = f"job:{JOB_ID}:snippets"
+FINDING = {"tool": "semgrep", "severity": "high", "file": "a.py", "line": 3, "rule": "r", "message": "m"}
+SNIPS = [{"finding_index": 0, "start_line": 1, "end_line": 5, "text": "x = 1"}]
+SUMMARY = {"critical": 0, "high": 1, "medium": 0, "low": 0, "info": 0}
+EMPTY_SUMMARY = {"critical": 0, "high": 0, "medium": 0, "low": 0, "info": 0}
+
+
+def test_finish_completed_with_findings_hands_off_atomically(r):
+    claim = running(r)
+    out = Completed([FINDING], False, SUMMARY, snippets=SNIPS)
+    assert finish_job(r, JOB_ID, claim, out, clock(T2)) is True
+    assert get(r)["ai_status"] == "pending"
+    assert json.loads(r.get(SNIPKEY)) == {"version": 1, "snippets": SNIPS}
+    assert r.get(SNIPKEY) == json.dumps({"version": 1, "snippets": SNIPS})
+    assert 86400 - 5 <= r.ttl(SNIPKEY) <= 86400
+    assert r.lrange("ai:queue", 0, -1) == [JOB_ID]
+
+
+def test_finish_completed_default_snippets_is_empty_list(r):
+    claim = running(r)
+    assert finish_job(r, JOB_ID, claim, Completed([FINDING], False, SUMMARY), clock(T2))
+    assert json.loads(r.get(SNIPKEY)) == {"version": 1, "snippets": []}
+
+
+def test_finish_completed_without_findings_is_skipped_no_push(r):
+    claim = running(r)
+    out = Completed([], False, EMPTY_SUMMARY, snippets=SNIPS)
+    assert finish_job(r, JOB_ID, claim, out, clock(T2)) is True
+    rec = get(r)
+    assert rec["status"] == "completed"
+    assert rec["ai_status"] == "skipped"
+    assert r.exists(SNIPKEY) == 0
+    assert r.llen("ai:queue") == 0
+
+
+def test_finish_failed_has_null_ai_status_no_push(r):
+    claim = running(r)
+    assert finish_job(r, JOB_ID, claim, Failed("x: y"), clock(T2))
+    assert get(r).get("ai_status") is None
+    assert r.exists(SNIPKEY) == 0
+    assert r.llen("ai:queue") == 0
+
+
+@pytest.mark.parametrize("changes", [{"attempts": 2}, {"status": "failed"}])
+def test_finish_stale_or_discarded_writes_no_snippets_no_push(r, changes):
+    claim = running(r)
+    rec = get(r)
+    rec.update(changes)
+    r.set(KEY, json.dumps(rec))
+    out = Completed([FINDING], False, SUMMARY, snippets=SNIPS)
+    assert finish_job(r, JOB_ID, claim, out, clock(T2)) is False
+    assert r.exists(SNIPKEY) == 0
+    assert r.llen("ai:queue") == 0
+
+
+def test_finish_key_missing_writes_no_snippets_no_push(r):
+    out = Completed([FINDING], False, SUMMARY, snippets=SNIPS)
+    assert finish_job(r, JOB_ID, Claim(1, "t"), out, clock(T2)) is False
+    assert r.exists(KEY) == 0
+    assert r.exists(SNIPKEY) == 0
+    assert r.llen("ai:queue") == 0
+
+
+def test_finish_deleted_before_write_no_snippets_no_push(r, monkeypatch):
+    claim = running(r)
+    hook_pipeline(r, monkeypatch, lambda: r.delete(KEY), times=1, before_execute=True)
+    out = Completed([FINDING], False, SUMMARY, snippets=SNIPS)
+    assert finish_job(r, JOB_ID, claim, out, clock(T2)) is False
+    assert r.exists(KEY) == 0
+    assert r.exists(SNIPKEY) == 0
+    assert r.llen("ai:queue") == 0
+
+
+def test_finish_watch_retry_pushes_once(r, monkeypatch):
+    claim = running(r)
+
+    def touch():
+        rec = get(r)
+        rec["touched"] = True
+        r.set(KEY, json.dumps(rec), keepttl=True)
+
+    hook_pipeline(r, monkeypatch, touch, times=2)
+    out = Completed([FINDING], False, SUMMARY, snippets=SNIPS)
+    assert finish_job(r, JOB_ID, claim, out, clock(T2)) is True
+    assert r.lrange("ai:queue", 0, -1) == [JOB_ID]
+    assert 86400 - 5 <= r.ttl(SNIPKEY) <= 86400

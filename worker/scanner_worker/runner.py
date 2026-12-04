@@ -28,6 +28,7 @@ from scanner_worker.jobstore import (
     utc_now,
 )
 from scanner_worker.normalizer import normalize_with_summary
+from scanner_worker.snippets import capture_snippets
 
 log = logging.getLogger("scanner_worker.runner")
 
@@ -97,10 +98,16 @@ def process_one_job(
         findings, truncated, summary = normalize_with_summary(
             semgrep_raw, trivy_raw, clone_dir
         )
+        try:
+            snippets = capture_snippets(clone_dir, findings)
+        except Exception:  # a snippet failure never fails the job
+            log.warning("snippet capture failed", extra={"job_id": job_id})
+            snippets = []
         outcome = Completed(
             findings=[f.model_dump() for f in findings],
             findings_truncated=truncated,
             findings_summary=summary,
+            snippets=snippets,
         )
     except ClassifiedErrorException as e:
         outcome = Failed(error=format_error(e.error), error_code=e.error.code)

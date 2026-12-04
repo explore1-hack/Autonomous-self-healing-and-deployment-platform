@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiroween DevSecOps Scanner</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1><span class="accent">&#127875;</span> Kiroween DevSecOps Scanner</h1>
+    <p class="sub">Scan a public GitHub repository with Semgrep and Trivy, then read AI-ranked fixes.</p>
+  </header>
+  <main>
+    <form id="scan-form" autocomplete="off">
+      <input id="repo-url" name="repo_url" type="text" placeholder="https://github.com/owner/repo" aria-label="Repository URL" required>
+      <button id="submit-btn" type="submit">Scan</button>
+    </form>
+    <p id="hint" class="hint" hidden></p>
+    <p id="message" class="message" hidden></p>
+
+    <section id="job" hidden>
+      <h2>Job</h2>
+      <p><span id="status" class="badge"></span> <span id="repo"></span></p>
+      <dl id="times"></dl>
+      <p id="job-error" class="error" hidden></p>
+      <p id="downloads" hidden>
+        <a id="dl-html" class="button" href="#">Download report (HTML)</a>
+        <a id="dl-json" class="button" href="#">Download report (JSON)</a>
+      </p>
+
+      <h2>Summary</h2>
+      <div id="summary" class="cards"></div>
+      <p id="truncated" class="notice" hidden>Findings list was truncated; counts reflect the stored findings only.</p>
+
+      <h2>Findings</h2>
+      <table id="findings">
+        <thead>
+          <tr><th>Tool</th><th>Severity</th><th>File:line</th><th>Rule</th><th>Message</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="no-findings" class="hint" hidden>No findings.</p>
+
+      <h2>AI triage</h2>
+      <p id="ai-meta" class="hint"></p>
+      <div id="ai-items"></div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

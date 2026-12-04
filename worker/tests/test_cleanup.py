@@ -183,3 +183,30 @@ def test_shutdown_removes_clone_and_leaves_running(r, dirs):
     assert out == "interrupted"
     assert list(clones.iterdir()) == []
     assert get(r)["status"] == "running"
+
+
+def test_capture_snippets_failure_does_not_fail_job(r, dirs, monkeypatch):
+    clones, tmp = dirs
+    put(r)
+
+    def boom(*a, **kw):
+        raise RuntimeError("snippet boom")
+
+    monkeypatch.setattr(runner, "capture_snippets", boom)
+    semgrep = {"results": [{
+        "check_id": "r", "path": "a.py", "start": {"line": 1},
+        "extra": {"severity": "ERROR", "message": "m"},
+    }]}
+
+    def scans(clone_dir, **kw):
+        return semgrep, {"Results": []}
+
+    out = runner.process_one_job(
+        r, JOB_ID, clones_dir=str(clones), tmp_dir=str(tmp), run_clone=fake_clone, run_scans=scans
+    )
+    assert out == "completed"
+    rec = get(r)
+    assert rec["status"] == "completed"
+    assert rec["ai_status"] in ("pending", "skipped")
+    if rec["ai_status"] == "pending":
+        assert json.loads(r.get(f"{KEY}:snippets")) == {"version": 1, "snippets": []}

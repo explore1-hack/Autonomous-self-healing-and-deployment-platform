@@ -3,8 +3,8 @@ services:
     build: ./backend
     ports:
       - "${API_PORT:-8000}:8000"
-    env_file:
-      - .env
+    environment:
+      REDIS_URL: ${REDIS_URL}
     networks:
       - internal
       - egress
@@ -49,6 +49,40 @@ services:
         condition: service_healthy
     restart: unless-stopped
     stop_grace_period: 150s
+
+  ai:
+    build: ./ai
+    user: "10002:10002"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,uid=10002,gid=10002,mode=0700
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 100
+    environment:
+      REDIS_URL: ${REDIS_URL}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      TRIAGE_MAX_FINDINGS: ${TRIAGE_MAX_FINDINGS:-20}
+      SNIPPET_CONTEXT_LINES: ${SNIPPET_CONTEXT_LINES:-3}
+      SNIPPET_MAX_BYTES: ${SNIPPET_MAX_BYTES:-2048}
+      LLM_MAX_INPUT_CHARS: ${LLM_MAX_INPUT_CHARS:-24000}
+      LLM_MAX_OUTPUT_TOKENS: ${LLM_MAX_OUTPUT_TOKENS:-4000}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60}
+      AI_CACHE_TTL_SECONDS: ${AI_CACHE_TTL_SECONDS:-604800}
+    networks:
+      - internal
+      - egress
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
 
 networks:
   internal:

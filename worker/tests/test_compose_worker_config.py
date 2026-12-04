@@ -23,7 +23,7 @@ def worker(cfg):
 
 
 def test_services_exact(cfg):
-    assert set(cfg["services"]) == {"api", "redis", "worker"}
+    assert set(cfg["services"]) == {"api", "redis", "worker", "ai"}
 
 
 def test_worker_build_and_env(worker):
