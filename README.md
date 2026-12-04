@@ -1,4 +1,4 @@
-# Autonomous DevSecOps Scanner
+# RepoExorcist
 
 Paste a public GitHub repository URL and get Semgrep and Trivy findings in one normalized format, prioritized and explained by an LLM, with a suggested fix as a diff.
 

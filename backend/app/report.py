@@ -9,7 +9,7 @@ from app.models import SEVERITIES, JobRecord
 SEMGREP_VERSION = "1.187.0"
 TRIVY_VERSION = "0.77.0"
 SCANNER_VERSIONS = {"semgrep": SEMGREP_VERSION, "trivy": TRIVY_VERSION}
-REPORT_TITLE = "DevSecOps Scan Report"
+REPORT_TITLE = "RepoExorcist Scan Report"
 
 
 def _fmt_generated_at(generated_at) -> str:

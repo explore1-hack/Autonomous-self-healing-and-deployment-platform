@@ -10,7 +10,7 @@ Ready to paste. Category: Kiroween 2026, Frankenstein.
 
 ## Project name and tagline
 
-**Autonomous DevSecOps Platform**
+**RepoExorcist**
 Paste a GitHub URL. Get a scanned, AI-triaged security report with suggested fixes.
 
 ## Inspiration

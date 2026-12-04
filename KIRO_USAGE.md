@@ -1,4 +1,4 @@
-# How we used Kiro
+# How we used Kiro to build RepoExorcist
 
 ## Kiro features used
 
