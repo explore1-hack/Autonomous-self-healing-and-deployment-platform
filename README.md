@@ -6,6 +6,8 @@ Paste a public GitHub repository URL and get Semgrep and Trivy findings in one n
 - Repository: https://github.com/explore1-hack/Autonomous-self-healing-and-deployment-platform
 
 ## Demo video
+<img width="1672" height="941" alt="Repoexcorcist_ Code’s Haunted Workflow" src="https://github.com/user-attachments/assets/86da1724-16eb-408a-97b9-b5474935567f" />
+
 
 Video: https://youtu.be/Zzgcq51WbYA
 ## Kiroween 2026: Frankenstein angle
