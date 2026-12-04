@@ -2,15 +2,12 @@
 
 Paste a public GitHub repository URL and get Semgrep and Trivy findings in one normalized format, prioritized and explained by an LLM, with a suggested fix as a diff.
 
-- Live demo: https://REPLACE-WITH-YOUR-SUBDOMAIN.duckdns.org
+- Live demo: [(https://repoexorcist.duckdns.org/)
 - Repository: https://github.com/explore1-hack/Autonomous-self-healing-and-deployment-platform
 
 ## Demo video
 
-[![Demo video](https://img.youtube.com/vi/REPLACE_WITH_VIDEO_ID/hqdefault.jpg)](https://youtu.be/REPLACE_WITH_VIDEO_ID)
-
-Video: https://youtu.be/REPLACE_WITH_VIDEO_ID
-
+Video: https://youtu.be/Zzgcq51WbYA
 ## Kiroween 2026: Frankenstein angle
 
 This project stitches separate parts into one pipeline:
@@ -147,10 +144,6 @@ Total: 614 passed, 6 skipped, 3 deselected. Property-based tests use Hypothesis.
 ## License
 
 License: see LICENSE (owner to choose an OSI-approved license, e.g. MIT, before submitting).
+MIT licence
 
-## Before submitting
 
-- [ ] Replace `REPLACE-WITH-YOUR-SUBDOMAIN` with your DuckDNS subdomain (search and replace across this file).
-- [ ] Replace `REPLACE_WITH_VIDEO_ID` with the YouTube video ID (appears in the thumbnail image URL and both links).
-- [ ] Choose an OSI-approved license, put it in `LICENSE` (currently empty), and update the License line.
-- [ ] Confirm no secrets are in this file or committed anywhere.
